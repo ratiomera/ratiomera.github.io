@@ -1,0 +1,234 @@
+---
+title: "Statistics Glossary"
+subtitle: "A first explanation, an example, and a way into the lesson"
+pagetitle: "Statistics Glossary | Ratiomera Statistics"
+title-prefix: ""
+description: "Understand 33 essential statistics terms in English, with plain definitions, small examples, and links to the lessons."
+lang: en
+toc: true
+toc-depth: 2
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+glossary_locale <- "en"
+source("../../_shared/glossary-labels.R", local = knitr::knit_global())
+```
+
+Use this glossary when a word interrupts your understanding. Read the short explanation, try the example, and follow the lesson link when you need the reasoning or a calculation. The entries follow the course sequence so you can also see how one idea prepares the next.
+
+The entries use English terminology. Use the language control at the top for the German or Albanian glossary. You can report unclear terminology through the [Statistics contact](../pages/contact-statistics-en.qmd). The examples are deliberately small and fictional.
+
+[Begin the course](t01_descriptive.qmd){.dl-btn} [See the learning sequence](overview-intro-stats-en.qmd){.dl-btn .secondary}
+
+## Data and Description {#data-and-description}
+
+### `r glossary_labels("population")` {#population}
+
+The complete group that a research question is about. Define who or what belongs to it before deciding whom to observe.
+
+**Example:** If your question concerns all first-year students at one university this year, those students form your population. A class you survey is only part of it. [Explore samples and populations](t02_probability.qmd#core-sampling).
+
+### `r glossary_labels("sample")` {#sample}
+
+The cases actually included in a study. A sample can describe those cases directly, while generalizing beyond them requires attention to how they were selected.
+
+**Example:** You record study hours for 100 students. Those 100 students are your sample, even if the question concerns thousands of students. [Explore sampling](t02_probability.qmd#core-sampling).
+
+### `r glossary_labels("variable")` {#variable}
+
+A characteristic recorded for each case. In a rectangular dataset, one column usually represents one variable and one row represents one case.
+
+**Example:** Study hours and test score are two variables measured for the same students. The number 6 in the study-hours column is one student's value. [Read a dataset](t01_descriptive.qmd#from-empirical-research-to-an-analyzable-dataset).
+
+### `r glossary_labels("descriptive_statistics")` {#descriptive-statistics}
+
+Methods for organizing and summarizing the observations you have, including tables, graphs, and numerical summaries of center and spread.
+
+**Example:** The mean score and a histogram describe the test results of your sample. They do not by themselves establish the mean for every student at the university. [Start with description](t01_descriptive.qmd#introduction-why-we-begin-with-descriptive-statistics).
+
+### `r glossary_labels("measurement_level")` {#measurement-level}
+
+What the values of a variable mean and which comparisons or calculations preserve that meaning. Category names, ordered categories, and measured quantities support different summaries.
+
+**Example:** A tutorial-format code of 1 or 2 names a group. Averaging those codes does not measure an amount of tutorial format. Hours of study support numerical differences. [Compare measurement levels](t01_descriptive.qmd#core-measurement).
+
+### `r glossary_labels("mean")` {#mean}
+
+The total of the observed values divided by their number. It describes a balance point and is sensitive to unusually large or small values.
+
+**Example:** For study hours $2,4,4,6$, the mean is $(2+4+4+6)/4=4$ hours. [Understand measures of center](t01_descriptive.qmd#the-mean).
+
+### `r glossary_labels("median")` {#median}
+
+The middle location after ordering the values. With an even number of numerical observations, the usual median is the mean of the two middle values.
+
+**Example:** For $2,4,4,6$, the two middle values are 4 and 4, so the median is 4 hours. Moving the largest value farther away does not change those middle positions. [Compare median and mean](t01_descriptive.qmd#the-median).
+
+### `r glossary_labels("mode")` {#mode}
+
+A value or category with the highest observed frequency. Several values can tie for that highest frequency.
+
+**Example:** For $2,4,4,6$, the mode is 4. For $2,2,4,4,6$, the values 2 and 4 are both modes. [Explore the mode](t01_descriptive.qmd#the-mode).
+
+### `r glossary_labels("variance")` {#variance}
+
+A summary of squared distances from the mean. The sample variance used to estimate population variance divides the sum of squared deviations by $n-1$.
+
+**Example:** For $2,4,4,6$, the mean is 4 and the squared deviations sum to 8. The sample variance is $8/3\approx2.67$ squared hours. [Understand variability](t01_descriptive.qmd#variance).
+
+### `r glossary_labels("standard_deviation")` {#standard-deviation}
+
+The square root of the variance. It expresses the spread of observations in the variable's original units.
+
+**Example:** The sample variance $8/3$ squared hours gives a sample standard deviation of $\sqrt{8/3}\approx1.63$ hours. This describes variation among observations. [Compare measures of spread](t01_descriptive.qmd#standard-deviation).
+
+### `r glossary_labels("interquartile_range")` {#interquartile-range}
+
+The distance from the first quartile to the third quartile, $IQR=Q_3-Q_1$. It describes the width of the middle half of a distribution and is less sensitive to extreme observations than the full range.
+
+**Example:** If a score distribution has $Q_1=40$ and $Q_3=60$, its IQR is 20 score points. Software can use different quartile conventions, so small-sample results may differ. [Read quartiles and box plots](t01_descriptive.qmd#interquartile-range-and-boxplot-whiskers).
+
+### `r glossary_labels("z_score")` {#z-score}
+
+A value's signed distance from a reference mean, expressed in reference standard deviations: $z=(x-\text{mean})/\text{SD}$.
+
+**Example:** Against a reference mean of 4 hours and a reference SD of 2 hours, 6 hours gives $z=(6-4)/2=1$. It lies one reference standard deviation above the mean. [Understand standardization](t01_descriptive.qmd#core-z-scores).
+
+## Probability and Inference {#probability-and-inference}
+
+### `r glossary_labels("probability")` {#probability}
+
+A number between 0 and 1 that describes an event's chance under a specified model. State the event and the model before interpreting the number.
+
+**Example:** For a fair six-sided die, the probability of rolling 6 is $1/6$. The model treats the six faces as equally likely. [Learn the language of chance](t02_probability.qmd#what-does-a-probability-describe).
+
+### `r glossary_labels("conditional_probability")` {#conditional-probability}
+
+The probability of an event when a stated condition is known. In $P(A\mid B)$, $B$ is the condition and $A$ is the event whose chance you want.
+
+**Example:** If 12 of the 20 students who attended a workshop passed a test, the observed pass proportion among attendees is $12/20=0.60$. This differs from asking what share of all students attended. [Keep the condition clear](t02_probability.qmd#core-conditional-probability).
+
+### `r glossary_labels("statistical_independence")` {#statistical-independence}
+
+Two events are independent when knowing that one occurred does not change the probability of the other. Equivalently, their joint probability is the product of their probabilities.
+
+**Example:** Under independent fair coin tosses, knowing that the first toss was heads leaves the probability of heads on the second toss at 0.5. [Distinguish independence from exclusion](t02_probability.qmd#core-conditional-probability).
+
+### `r glossary_labels("sampling_distribution")` {#sampling-distribution}
+
+The distribution of a statistic across repeated samples drawn under the same sampling procedure. It describes how an estimate varies from sample to sample.
+
+**Example:** Imagine repeatedly sampling 100 students and calculating the mean score each time. The distribution of those means is a sampling distribution; it differs from the distribution of individual scores. [Connect samples and uncertainty](t02_probability.qmd#core-sampling-distributions).
+
+### `r glossary_labels("standard_error")` {#standard-error}
+
+The standard deviation of an estimator's sampling distribution, or an estimate of it. It describes the sampling uncertainty of an estimate.
+
+**Example:** For independent observations with sample SD 10 and $n=100$, the estimated standard error of the mean is $10/\sqrt{100}=1$ score point. The SD 10 describes individual scores; the SE 1 describes uncertainty in the mean. [Compare standard error and standard deviation](t02_probability.qmd#core-sampling-distributions).
+
+### `r glossary_labels("null_hypothesis")` {#null-hypothesis}
+
+The reference claim evaluated by a hypothesis test. Its content depends on the question and need not always be a claim of exactly zero difference.
+
+**Example:** A test might use $H_0:\mu=50$ as the reference claim about the population mean score. Failing to reject it does not establish that the mean equals 50. [Understand test logic](t03_hypothesis-testing.qmd#turning-a-research-question-into-hypotheses).
+
+### `r glossary_labels("alternative_hypothesis")` {#alternative-hypothesis}
+
+The claim that specifies the departures from the null hypothesis relevant to the test. Its direction should match the research question and be chosen before inspecting the result.
+
+**Example:** Against $H_0:\mu=50$, a two-sided alternative is $H_1:\mu\ne50$. A one-sided alternative $H_1:\mu>50$ asks a different question. [Choose the test question](t03_hypothesis-testing.qmd#turning-a-research-question-into-hypotheses).
+
+### `r glossary_labels("p_value")` {#p-value}
+
+Under the null model and the test's assumptions, the probability of a test statistic at least as extreme as the one observed, in the direction or directions specified by the test.
+
+**Example:** A p-value of 0.03 means that the specified null model assigns probability 0.03 to results at least as extreme by that test. It does not mean that the null hypothesis has a 3% probability of being true. [Interpret a p-value carefully](t03_hypothesis-testing.qmd#core-p-value).
+
+### `r glossary_labels("confidence_interval")` {#confidence-interval}
+
+A range produced by a procedure designed to cover a population parameter at a stated rate over repeated samples, under its assumptions. It expresses precision as well as the estimate's location.
+
+**Example:** With a normal-model estimate of 50, standard error 2, and critical value 1.96, an interval is $50\pm1.96\cdot2=[46.08,53.92]$. A 95% confidence procedure aims to cover the fixed parameter in 95% of repeated samples; it does not assign a 95% probability to this fixed interval. [Understand interval estimation](t03_hypothesis-testing.qmd#confidence-intervals).
+
+### `r glossary_labels("effect_size")` {#effect-size}
+
+A numerical description of the size of a difference or relationship. Its interpretation requires the measurement units or standardization, the context, and its uncertainty.
+
+**Example:** A mean score difference of 4 points is an effect in the score's original units. Whether 4 points matters depends on what the scale measures and what change would be meaningful. A small p-value alone cannot answer that. [Separate magnitude and significance](t03_hypothesis-testing.qmd#effect-size-power-and-sample-size-planning).
+
+## Relationships and Models {#relationships-and-models}
+
+### `r glossary_labels("covariance")` {#covariance}
+
+A summary of how two quantitative variables deviate from their means together. Its sign indicates the direction of joint variation, while its magnitude depends on both variables' units.
+
+**Example:** Study hours and scores tend to have positive covariance when above-average hours occur alongside above-average scores. Changing hours to minutes changes the covariance's numerical size. [Build the idea from paired deviations](t04_cov-corr.qmd#from-one-deviation-to-two).
+
+### `r glossary_labels("correlation")` {#correlation}
+
+Pearson correlation standardizes covariance to summarize the direction and strength of a linear relationship between quantitative variables. It ranges from $-1$ to $1$ and does not by itself establish causation.
+
+**Example:** A positive correlation between study time and score describes an upward linear tendency. Motivation or prior knowledge might also contribute, and a scatterplot can reveal patterns that the coefficient misses. [Read correlation with a scatterplot](t04_cov-corr.qmd#core-correlation).
+
+### `r glossary_labels("predictor")` {#predictor}
+
+A variable used to explain or predict an outcome in a model. Calling a variable a predictor specifies its model role and does not prove that it causes the outcome.
+
+**Example:** A regression can use study hours as a predictor of test score. The predictor is the input supplied to the fitted equation. [Distinguish model roles](t05_simple-regression.qmd#one-predictor-one-outcome-one-conditional-mean).
+
+### `r glossary_labels("outcome")` {#outcome}
+
+The variable whose values the model aims to explain or predict. The same measured variable can play a different role in a different research question.
+
+**Example:** Test score is the outcome when you model score from study hours. The model's fitted values and residuals are expressed in score points. [Set up a regression question](t05_simple-regression.qmd#one-predictor-one-outcome-one-conditional-mean).
+
+### `r glossary_labels("regression")` {#regression}
+
+A way to model how an outcome's conditional mean relates to one or more predictors. A fitted model provides predictions, while residuals show the observations' remaining deviations.
+
+**Example:** In $\hat{y}=50+3x$, four study hours gives a fitted score of $50+3\cdot4=62$. The slope describes 3 additional fitted score points per hour within the model. [Understand a fitted line](t05_simple-regression.qmd#how-ordinary-least-squares-chooses-the-line).
+
+### `r glossary_labels("residual")` {#residual}
+
+The observed outcome minus its fitted value: $e=y-\hat{y}$. Its sign tells you which side of the fitted prediction the observation lies on.
+
+**Example:** An observed score of 70 and fitted score of 68 produce a residual of $70-68=2$ score points. A residual is observed after fitting; a population model's error is a different quantity. [Read fitted values and residuals](t05_simple-regression.qmd#core-regression-residuals).
+
+### `r glossary_labels("coefficient_of_determination")` {#coefficient-of-determination}
+
+For ordinary least squares with an intercept, $R^2$ compares the residual sum of squares with the total sum of squares around the outcome mean. It describes the proportion of sample outcome variation represented by the fitted model.
+
+**Example:** $R^2=0.36$ means that the model represents 36% of this sample's outcome variation relative to its intercept-only reference. It does not establish causation or guarantee equally good predictions in new data. [Understand explained variation](t05_simple-regression.qmd#from-one-residual-to-the-models-explained-variation).
+
+### `r glossary_labels("partial_correlation")` {#partial-correlation}
+
+The correlation between two variables after each has been linearly adjusted for the same specified control variables. It can be calculated as a correlation of regression residuals.
+
+**Example:** To examine practice and score while adjusting for prior knowledge, regress both practice and score on prior knowledge, then correlate the two sets of residuals. This adjustment does not remove every possible alternative explanation. [See what statistical adjustment does](t06_partial-corr.qmd#core-partial-correlation).
+
+### `r glossary_labels("dummy_coding")` {#dummy-coding}
+
+Representing a categorical predictor with indicator variables. With an intercept and a reference category, $k$ groups usually require $k-1$ indicators.
+
+**Example:** For formats A, B, and C, use one indicator for B and one for C. A has both indicators equal to 0 and supplies the reference for the two group comparisons. [Read the group-specific equations](t07_multiple-regression.qmd#core-categorical-predictors).
+
+### `r glossary_labels("interaction")` {#interaction}
+
+A model pattern in which the relationship between one predictor and the outcome depends on another predictor. The relevant effects must be read together with their conditioning values.
+
+**Example:** If a study-hours slope is 2 for format A and 5 for format B, the slope difference is 3 score points per hour. One common slope would miss that group difference in the relationship. [Interpret an interaction](t07_multiple-regression.qmd#core-interactions).
+
+### `r glossary_labels("analysis_of_variance")` {#analysis-of-variance}
+
+A model-based way to compare group means using variation between and within groups. A one-way omnibus F test asks whether all population means are equal under the model's assumptions.
+
+**Example:** Comparing three tutorial formats in one overall test can provide evidence that not all means are equal. Identifying particular group differences requires appropriate contrasts or follow-up comparisons. [Connect group comparisons and variation](t08_anova.qmd#the-one-way-anova-question-and-hypotheses).
+
+## Keep Learning {#keep-learning}
+
+If several entries are unfamiliar, [start with descriptive statistics](t01_descriptive.qmd) and use this glossary alongside the lesson. For a particular course question, follow the relevant entry's lesson link and work through its guided start before the optional details. Your own course's definitions, notation, and assessment requirements remain the reference for your studies.

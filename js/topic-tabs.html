@@ -1,0 +1,471 @@
+<script>
+/* Keep the selected lesson tab visible when keyboard navigation changes tabs. */
+(function () {
+  'use strict';
+
+  function revealSelectedTab(tab) {
+    if (!tab || !tab.matches('.panel-tabset .nav-tabs .nav-link')) return;
+
+    var strip = tab.closest('.nav-tabs');
+    if (!strip || strip.scrollWidth <= strip.clientWidth) return;
+
+    var stripBox = strip.getBoundingClientRect();
+    var tabBox = tab.getBoundingClientRect();
+    var edgeSpace = 8;
+
+    if (tabBox.left < stripBox.left + edgeSpace) {
+      strip.scrollLeft -= stripBox.left + edgeSpace - tabBox.left;
+    } else if (tabBox.right > stripBox.right - edgeSpace) {
+      strip.scrollLeft += tabBox.right - stripBox.right + edgeSpace;
+    }
+  }
+
+  function wrapPlotlyTitle(value, width) {
+    if (!value || !width) return value;
+
+    function wrapPlainText(plainText, lineWidth) {
+      var words = plainText
+        .replace(/<br\s*\/?>/gi, ' ')
+        .replace(/<[^>]+>/g, '')
+        .replace(/\s+/g, ' ')
+        .trim()
+        .split(' ');
+      var lines = [];
+      var line = '';
+      words.forEach(function (word) {
+        if (!word) return;
+        var candidate = line ? line + ' ' + word : word;
+        if (line && candidate.length > lineWidth) {
+          lines.push(line);
+          line = word;
+        } else {
+          line = candidate;
+        }
+      });
+      if (line) lines.push(line);
+      return lines.join('<br>');
+    }
+
+    /* Native Plotly figures can combine a bold title and a smaller subtitle
+       in one title field. Preserve those two roles while wrapping them; the
+       earlier generic pass made the subtitle bold and consumed plot space. */
+    var boldMatch = value.match(/<b>([\s\S]*?)<\/b>/i);
+    var supMatch = value.match(/<sup>([\s\S]*?)<\/sup>/i);
+    if (boldMatch && supMatch) {
+      return '<b>' + wrapPlainText(boldMatch[1], width) + '</b><br><sup>' +
+        wrapPlainText(supMatch[1], width + 8) + '</sup>';
+    }
+
+    var isBold = /^\s*<b>/i.test(value);
+    var plain = value
+      .replace(/<br\s*\/?>/gi, ' ')
+      .replace(/<[^>]+>/g, '')
+      .replace(/\s+/g, ' ')
+      .trim();
+    if (!plain) return value;
+
+    var output = wrapPlainText(plain, width);
+    return isBold ? '<b>' + output + '</b>' : output;
+  }
+
+  function fitPlotlyTitle(figure) {
+    if (!window.Plotly || !window.Plotly.relayout || !figure.layout ||
+        !figure.layout.title || !figure.layout.title.text) return;
+
+    if (!figure.__topicTitleState) {
+      figure.__topicTitleState = {
+        text: figure.layout.title.text,
+        top: figure.layout.margin && Number.isFinite(figure.layout.margin.t)
+          ? figure.layout.margin.t
+          : 80
+      };
+    }
+
+    var state = figure.__topicTitleState;
+    var figureWidth = figure.getBoundingClientRect().width;
+    var wrapWidth = figureWidth < 360 ? 20
+      : figureWidth < 560 ? 28
+        : figureWidth < 720 ? 36
+          : null;
+    var title = wrapWidth ? wrapPlotlyTitle(state.text, wrapWidth) : state.text;
+    var originalLines = (state.text.match(/<br\s*\/?>/gi) || []).length + 1;
+    var fittedLines = (title.match(/<br\s*\/?>/gi) || []).length + 1;
+    var top = state.top + Math.max(0, fittedLines - originalLines) * 19;
+
+    if (figure.layout.title.text === title &&
+        figure.layout.margin && figure.layout.margin.t === top) return;
+
+    window.Plotly.relayout(figure, {
+      'title.text': title,
+      'margin.t': top
+    });
+  }
+
+  function resizeFiguresInSelectedPane(tab) {
+    if (!tab) return;
+
+    var targetSelector = tab.getAttribute('data-bs-target');
+    if (!targetSelector || targetSelector.charAt(0) !== '#') return;
+
+    var pane = document.querySelector(targetSelector);
+    if (!pane) return;
+
+    /* A Plotly widget rendered inside an inactive Bootstrap pane initially
+       has no usable width. Wait until the selected pane has completed its
+       display change, then resize every figure against its real container. */
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        if (window.Plotly && window.Plotly.Plots) {
+          pane.querySelectorAll('.js-plotly-plot').forEach(function (figure) {
+            if (!figure._fullLayout) return;
+            try {
+              fitPlotlyTitle(figure);
+              window.Plotly.Plots.resize(figure);
+              lastResizedWidth.set(figure, Math.round(figure.getBoundingClientRect().width));
+            } catch (_) {
+              lastResizedWidth.delete(figure);
+              // The widgets-ready follow-up covers a chart still drawing.
+            }
+          });
+        }
+
+        /* DataTables can also initialize while their Bootstrap pane has no
+           measurable width. Recalculate their columns after the pane becomes
+           visible so the raw-data table cannot remain collapsed or blank. */
+        if (window.jQuery && window.jQuery.fn && window.jQuery.fn.dataTable) {
+          pane.querySelectorAll('table.dataTable').forEach(function (table) {
+            if (window.jQuery.fn.dataTable.isDataTable(table)) {
+              window.jQuery(table).DataTable().columns.adjust();
+            }
+          });
+        }
+      });
+    });
+  }
+
+  var lastResizedWidth = new WeakMap();
+
+  function resizeVisibleFigures(root, force) {
+    if (!window.Plotly || !window.Plotly.Plots) return;
+
+    (root || document).querySelectorAll('.js-plotly-plot').forEach(function (figure) {
+      /* getClientRects() excludes figures in inactive Bootstrap panes. Those
+         figures are resized when their tab is selected instead. */
+      if (!figure.getClientRects().length || !figure._fullLayout) return;
+
+      var width = Math.round(figure.getBoundingClientRect().width);
+      if (!force && lastResizedWidth.get(figure) === width) return;
+
+      try {
+        fitPlotlyTitle(figure);
+        window.Plotly.Plots.resize(figure);
+        lastResizedWidth.set(figure, width);
+      } catch (error) {
+        lastResizedWidth.delete(figure);
+        /* A figure must never make the surrounding lesson unusable. Plotly
+           can finish attaching itself between these guarded retries. */
+      }
+    });
+  }
+
+  function scheduleVisibleFigureResize() {
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        resizeVisibleFigures(document);
+      });
+    });
+
+    /* HTML widgets and web fonts can settle after the first paint. These
+       modest retries cover a Simulated Example opened directly through a
+       fragment link as well as widgets exposed during initial restoration. */
+    window.setTimeout(function () {
+      resizeVisibleFigures(document);
+    }, 120);
+    window.setTimeout(function () {
+      resizeVisibleFigures(document);
+    }, 420);
+  }
+
+  document.addEventListener('shown.bs.tab', function (event) {
+    revealSelectedTab(event.target);
+    resizeFiguresInSelectedPane(event.target);
+  });
+
+  // A newly opened Example tab may finish drawing after its shown event.
+  window.addEventListener('ratiomera:widgets-ready', scheduleVisibleFigureResize);
+
+  function tabTriggerForPane(pane) {
+    if (!pane || !pane.id) return null;
+
+    return Array.prototype.find.call(
+      document.querySelectorAll('.panel-tabset .nav-tabs [data-bs-target]'),
+      function (trigger) {
+        return trigger.getAttribute('data-bs-target') === '#' + pane.id;
+      }
+    ) || null;
+  }
+
+  var hashFrame = 0;
+  var hashGeneration = 0;
+  var pendingHashRequest = null;
+  var activationHash = null;
+  var inputGeneration = 0;
+  var pendingAnchorActivation = null;
+  var initialHash = window.location.hash;
+  var initialAnchorInterrupted = false;
+  var initialMathPromise = null;
+
+  function targetForHash(hash) {
+    if (!hash || hash.length < 2) return null;
+    var id = hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (_) {}
+    return document.getElementById(id);
+  }
+
+  function contentTarget(target) {
+    if (target.matches('section, .tab-pane')) {
+      return target.querySelector(':scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6') || target;
+    }
+    if (target.tagName === 'DETAILS') return target.querySelector(':scope > summary') || target;
+    // Shared bookmarks often use an empty span immediately before a heading.
+    if (target.tagName === 'SPAN' && !target.textContent.trim()) {
+      var next = target.nextElementSibling;
+      if (!next && target.parentElement && target.parentElement.tagName === 'P') {
+        next = target.parentElement.nextElementSibling;
+      }
+      while (next && !next.textContent.trim() && next.tagName === 'P') {
+        next = next.nextElementSibling;
+      }
+      if (next) {
+        if (next.matches('h1, h2, h3, h4, h5, h6')) return next;
+        return next.querySelector(':scope > h1, :scope > h2, :scope > h3, :scope > h4, :scope > h5, :scope > h6') ||
+          (next.textContent.trim() ? next : target);
+      }
+    }
+    return target;
+  }
+
+  function requestIsCurrent(request) {
+    return request.generation === hashGeneration && request.hash === window.location.hash;
+  }
+
+  function alignHashTarget(target, request) {
+    // Fonts, native disclosures and sticky-header measurement settle on
+    // separate frames. A newer action must cancel an older pending jump.
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        if (!requestIsCurrent(request) || !document.contains(target) ||
+            !target.getClientRects().length) return;
+        var destination = contentTarget(target);
+        var padding = parseFloat(window.getComputedStyle(document.documentElement).scrollPaddingTop);
+        var offset = Number.isFinite(padding) ? padding : 0;
+        var currentY = window.scrollY || window.pageYOffset || 0;
+        var maximumY = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        var nextY = Math.max(0, Math.min(maximumY, currentY + destination.getBoundingClientRect().top - offset));
+        // Hashchange and the native click can describe the same action.
+        // Avoid duplicate scrolling when the first request already aligned it.
+        if (Math.abs(currentY - nextY) > 1) {
+          window.scrollTo({ top: nextY, left: window.scrollX || 0, behavior: 'auto' });
+        }
+        if (request.focus && document.activeElement !== destination && typeof destination.focus === 'function') {
+          var temporaryFocus = !destination.matches('a[href], button, input, select, textarea, summary, [tabindex]');
+          if (temporaryFocus) {
+            destination.setAttribute('tabindex', '-1');
+            destination.addEventListener('blur', function () {
+              if (destination.getAttribute('tabindex') === '-1') destination.removeAttribute('tabindex');
+            }, { once: true });
+          }
+          try { destination.focus({ preventScroll: true }); } catch (_) { destination.focus(); }
+        }
+        if (activationHash === request.hash) activationHash = null;
+      });
+    });
+  }
+
+  function revealRequestedTarget(request) {
+    if (!requestIsCurrent(request)) return;
+    var target = targetForHash(request.hash);
+    if (!target) return;
+    var openedDisclosure = false;
+    var ancestor = target;
+    while (ancestor) {
+      if (ancestor.tagName === 'DETAILS' && !ancestor.open) {
+        ancestor.open = true;
+        openedDisclosure = true;
+      }
+      ancestor = ancestor.parentElement;
+    }
+    var panes = [];
+    var pane = target.closest('.panel-tabset .tab-pane');
+    while (pane) {
+      panes.unshift(pane);
+      pane = pane.parentElement && pane.parentElement.closest('.panel-tabset .tab-pane');
+    }
+    var changedPane = false;
+    function revealPane(index) {
+      if (!requestIsCurrent(request)) return;
+      if (index === panes.length) {
+        if (request.scroll || openedDisclosure || changedPane) alignHashTarget(target, request);
+        return;
+      }
+      var currentPane = panes[index];
+      if (currentPane.classList.contains('active')) { revealPane(index + 1); return; }
+      var trigger = tabTriggerForPane(currentPane);
+      if (!trigger || !window.bootstrap || !window.bootstrap.Tab) return;
+      changedPane = true;
+      trigger.addEventListener('shown.bs.tab', function () { revealPane(index + 1); }, { once: true });
+      window.bootstrap.Tab.getOrCreateInstance(trigger).show();
+    }
+    revealPane(0);
+  }
+
+  function queueHashTarget(options) {
+    options = options || {};
+    var hash = window.location.hash;
+    if (!targetForHash(hash)) return;
+    var previous = pendingHashRequest;
+    pendingHashRequest = {
+      hash: hash,
+      generation: ++hashGeneration,
+      scroll: options.scroll !== false,
+      focus: Boolean(options.focus || activationHash === hash ||
+        (previous && previous.hash === hash && previous.focus))
+    };
+    if (hashFrame) window.cancelAnimationFrame(hashFrame);
+    hashFrame = window.requestAnimationFrame(function () {
+      hashFrame = 0;
+      var request = pendingHashRequest;
+      pendingHashRequest = null;
+      revealRequestedTarget(request);
+    });
+  }
+
+  function revealHashTarget() { queueHashTarget({ scroll: true }); }
+
+  function cancelPendingHashNavigation() {
+    inputGeneration += 1;
+    hashGeneration += 1;
+    initialAnchorInterrupted = true;
+    activationHash = null;
+    if (hashFrame) window.cancelAnimationFrame(hashFrame);
+    hashFrame = 0;
+    pendingHashRequest = null;
+  }
+
+  // A same-hash click does not emit hashchange. Keep native URL/history and
+  // modifier-click behavior, then reveal the target after its default action.
+  document.addEventListener('click', function (event) {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey ||
+        (event.button !== undefined && event.button !== 0)) return;
+    var link = event.target && event.target.closest && event.target.closest('a[href]');
+    if (!link || link.hasAttribute('download') ||
+        link.matches('[data-bs-toggle="tab"], [role="tab"]')) return;
+    var linkTarget = link.getAttribute('target');
+    if (linkTarget && linkTarget.toLowerCase() !== '_self') return;
+    var url;
+    try { url = new URL(link.href, window.location.href); } catch (_) { return; }
+    if (url.origin !== window.location.origin || url.pathname !== window.location.pathname ||
+        url.search !== window.location.search || !targetForHash(url.hash)) return;
+    var activation = { hash: url.hash, inputGeneration: inputGeneration };
+    pendingAnchorActivation = activation;
+    window.setTimeout(function () {
+      if (event.defaultPrevented) {
+        if (pendingAnchorActivation === activation) pendingAnchorActivation = null;
+        return;
+      }
+      if (activation.inputGeneration !== inputGeneration || window.location.hash !== url.hash) return;
+      activationHash = url.hash;
+      queueHashTarget({ scroll: true, focus: true });
+    }, 0);
+  });
+
+  window.addEventListener('hashchange', function () {
+    var activation = pendingAnchorActivation;
+    pendingAnchorActivation = null;
+    // Native hashchange may itself arrive after the learner has started
+    // scrolling. It must not resurrect that superseded link activation.
+    if (activation && activation.hash === window.location.hash &&
+        activation.inputGeneration !== inputGeneration) return;
+    revealHashTarget();
+  });
+  window.addEventListener('popstate', function () {
+    activationHash = null;
+    initialAnchorInterrupted = true;
+    if (window.location.hash) {
+      // Chromium also emits popstate for a native fragment activation. Keep
+      // its click timer valid, but do not revive an interrupted activation.
+      var activation = pendingAnchorActivation;
+      if (!activation || activation.hash !== window.location.hash ||
+          activation.inputGeneration === inputGeneration) revealHashTarget();
+      return;
+    }
+    // Returning to a hashless lesson restores its default pane while the
+    // browser retains responsibility for that history entry's scroll position.
+    hashGeneration += 1;
+    if (hashFrame) window.cancelAnimationFrame(hashFrame);
+    hashFrame = 0;
+    pendingHashRequest = null;
+    var firstPane = document.querySelector('.panel-tabset .tab-pane');
+    var firstTrigger = tabTriggerForPane(firstPane);
+    if (firstTrigger && window.bootstrap && window.bootstrap.Tab) {
+      window.bootstrap.Tab.getOrCreateInstance(firstTrigger).show();
+    }
+  });
+  window.addEventListener('pageshow', function (event) {
+    if (!event.persisted) return;
+    activationHash = null;
+    initialAnchorInterrupted = true;
+    queueHashTarget({ scroll: false });
+  });
+
+  function realignInitialHash() {
+    if (!initialAnchorInterrupted && initialHash && window.location.hash === initialHash) {
+      queueHashTarget({ scroll: true });
+    }
+  }
+  function watchInitialMath() {
+    var promise = window.MathJax && window.MathJax.startup && window.MathJax.startup.promise;
+    if (!promise || typeof promise.then !== 'function' || promise === initialMathPromise) return;
+    initialMathPromise = promise;
+    // Formula layout can finish after the page's load event. Do not let a
+    // rejected or unavailable typesetter disable ordinary anchor navigation.
+    promise.then(realignInitialHash, function () {});
+  }
+  ['wheel', 'touchstart', 'pointerdown', 'keydown'].forEach(function (type) {
+    // This capture listener runs before a new pointer/Enter click, so the new
+    // action can queue normally while older scroll/focus work is invalidated.
+    document.addEventListener(type, cancelPendingHashNavigation, { passive: true, capture: true });
+  });
+
+  var resizeTimer;
+  window.addEventListener('resize', function () {
+    window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(scheduleVisibleFigureResize, 120);
+  });
+
+  window.addEventListener('load', function () {
+    scheduleVisibleFigureResize();
+    realignInitialHash();
+    watchInitialMath();
+  }, { once: true });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () {
+      resizeVisibleFigures(document, true);
+      realignInitialHash();
+    });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () {
+      revealHashTarget();
+      watchInitialMath();
+      scheduleVisibleFigureResize();
+    }, { once: true });
+  } else {
+    revealHashTarget();
+    watchInitialMath();
+    scheduleVisibleFigureResize();
+  }
+}());
+</script>

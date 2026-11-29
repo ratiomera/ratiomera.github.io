@@ -1,0 +1,234 @@
+---
+title: "Fjalorthi i statistikës"
+subtitle: "Një shpjegim i parë, një shembull dhe lidhja me mësimin"
+pagetitle: "Fjalorthi i statistikës | Ratiomera Statistics"
+title-prefix: ""
+description: "Kupto 33 terma themelorë të statistikës në shqip përmes përkufizimeve të qarta, shembujve të vegjël dhe lidhjeve me mësimet."
+lang: sq
+toc: true
+toc-depth: 2
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+glossary_locale <- "sq"
+source("../../_shared/glossary-labels.R", local = knitr::knit_global())
+```
+
+Përdore këtë fjalorth kur një fjalë të pengon ta kuptosh shpjegimin. Lexo përkufizimin e shkurtër, provo ta ndjekësh shembullin dhe hap lidhjen me mësimin kur të duhet arsyetimi ose një llogaritje. Termat ndjekin rendin e kursit, që të shohësh edhe si e përgatit një ide tjetrën.
+
+Zërat përdorin terminologjinë shqipe. Nga zgjedhja e gjuhës në krye mund të hapësh fjalorthin në anglisht ose gjermanisht. **† shënon një term që ende pret rishikim nga një ekspert i fushës me shqipen si gjuhë amtare.** Termat e paqartë mund t'i raportosh përmes [kontaktit të Statistikës](../pages/contact-statistics-sq.qmd). Shembujt janë qëllimisht të vegjël dhe të trilluar.
+
+[Fillo kursin](t01_descriptive.qmd){.dl-btn} [Shiko renditjen mësimore](overview-intro-stats-sq.qmd){.dl-btn .secondary}
+
+## Të dhënat dhe përshkrimi {#data-and-description}
+
+### `r glossary_labels("population")` {#population}
+
+Grupi i plotë të cilit i referohet pyetja kërkimore. Përcakto kush ose çfarë bën pjesë në të para se të vendosësh kë ose çfarë do të vrojtosh.
+
+**Shembull:** Nëse pyetja jote lidhet me të gjithë studentët e vitit të parë në një universitet këtë vit, ata studentë formojnë popullatën. Një klasë që anketon është vetëm një pjesë e saj. [Kupto kampionet dhe popullatat](t02_probability.qmd#core-sampling).
+
+### `r glossary_labels("sample")` {#sample}
+
+Rastet që përfshihen realisht në një studim. Me një kampion mund t'i përshkruash këto raste drejtpërdrejt, ndërsa për të përgjithësuar përtej tyre duhet të marrësh parasysh si janë përzgjedhur.
+
+**Shembull:** Regjistron orët e studimit për 100 studentë. Këta 100 studentë janë kampioni yt, edhe nëse pyetja lidhet me mijëra studentë. [Njihu me kampionimin](t02_probability.qmd#core-sampling).
+
+### `r glossary_labels("variable")` {#variable}
+
+Një karakteristikë që regjistrohet për çdo rast. Në një tabelë drejtkëndore të dhënash, zakonisht një kolonë përfaqëson një ndryshore dhe një rresht një rast.
+
+**Shembull:** Orët e studimit dhe rezultati i testit janë dy ndryshore të matura për të njëjtët studentë. Numri 6 në kolonën e orëve të studimit është vlera e një studenti. [Lexo një grup të dhënash](t01_descriptive.qmd#nga-kërkimi-empirik-te-të-dhënat-e-gatshme-për-analizë).
+
+### `r glossary_labels("descriptive_statistics")` {#descriptive-statistics}
+
+Metoda për organizimin dhe përmbledhjen e vrojtimeve që ke, duke përfshirë tabela, grafikë dhe tregues numerikë të qendrës e të shpërhapjes.
+
+**Shembull:** Mesatarja e pikëve dhe një histogram përshkruajnë rezultatet e testit në kampionin tënd. Vetëm këto nuk përcaktojnë mesataren për të gjithë studentët e universitetit. [Fillo me përshkrimin](t01_descriptive.qmd#hyrje-pse-fillojmë-me-statistikën-përshkruese).
+
+### `r glossary_labels("measurement_level")` {#measurement-level}
+
+Kuptimi i vlerave të një ndryshoreje dhe krahasimet ose llogaritjet që e ruajnë atë kuptim. Emrat e kategorive, kategoritë e renditura dhe sasitë e matura lejojnë përmbledhje të ndryshme.
+
+**Shembull:** Kodi 1 ose 2 për formatin e një seminari emërton një grup. Mesatarja e këtyre kodeve nuk mat një sasi të formatit të seminarit. Për orët e studimit, dallimet numerike kanë kuptim. [Krahaso nivelet e matjes](t01_descriptive.qmd#core-measurement).
+
+### `r glossary_labels("mean")` {#mean}
+
+Shuma e vlerave të vrojtuara, e pjesëtuar me numrin e tyre. Ajo përshkruan një pikë ekuilibri dhe ndikohet nga vlera jashtëzakonisht të mëdha ose të vogla.
+
+**Shembull:** Për orët e studimit $2,4,4,6$, mesatarja është $(2+4+4+6)/4=4$ orë. [Kupto masat e qendrës](t01_descriptive.qmd#mesatarja).
+
+### `r glossary_labels("median")` {#median}
+
+Pozicioni i mesit pasi vlerat janë renditur. Kur numri i vrojtimeve numerike është çift, mediana zakonisht është mesatarja e dy vlerave të mesit.
+
+**Shembull:** Për $2,4,4,6$, dy vlerat e mesit janë 4 dhe 4, prandaj mediana është 4 orë. Largimi i mëtejshëm i vlerës më të madhe nuk i ndryshon këto pozicione të mesit. [Krahaso medianën me mesataren](t01_descriptive.qmd#mediana).
+
+### `r glossary_labels("mode")` {#mode}
+
+Një vlerë ose kategori me frekuencën më të lartë të vrojtuar. Disa vlera mund të kenë të njëjtën frekuencë më të lartë.
+
+**Shembull:** Për $2,4,4,6$, moda është 4. Për $2,2,4,4,6$, si 2 ashtu edhe 4 janë moda. [Njihu me modën](t01_descriptive.qmd#moda).
+
+### `r glossary_labels("variance")` {#variance}
+
+Një përmbledhje e largësive në katror nga mesatarja. Varianca e kampionit që përdoret për të vlerësuar variancën e popullatës e pjesëton shumën e devijimeve në katror me $n-1$.
+
+**Shembull:** Për $2,4,4,6$, mesatarja është 4 dhe shuma e devijimeve në katror është 8. Varianca e kampionit është $8/3\approx2.67$ orë në katror. [Kupto ndryshueshmërinë](t01_descriptive.qmd#varianca).
+
+### `r glossary_labels("standard_deviation")` {#standard-deviation}
+
+Rrënja katrore e variancës. Ai e shpreh shpërhapjen e vrojtimeve në njësinë fillestare të ndryshores.
+
+**Shembull:** Varianca e kampionit prej $8/3$ orësh në katror jep devijimin standard të kampionit $\sqrt{8/3}\approx1.63$ orë. Kjo përshkruan ndryshimin mes vrojtimeve. [Krahaso masat e shpërhapjes](t01_descriptive.qmd#devijimi-standard).
+
+### `r glossary_labels("interquartile_range")` {#interquartile-range}
+
+Largësia nga kuartili i parë te kuartili i tretë, $IQR=Q_3-Q_1$. Ai përshkruan gjerësinë e gjysmës së mesme të shpërndarjes dhe ndikohet më pak nga vrojtimet ekstreme sesa amplituda e plotë.
+
+**Shembull:** Nëse një shpërndarje pikësh ka $Q_1=40$ dhe $Q_3=60$, IQR-ja e saj është 20 pikë. Programet mund të përdorin mënyra të ndryshme për llogaritjen e kuartileve, ndaj rezultatet për kampione të vogla mund të ndryshojnë. [Lexo kuartilet dhe diagramet kuti-me-mustaqe](t01_descriptive.qmd#ndryshesa-ndërkuartilore-dhe-mustaqet-e-diagramit-kuti-me-mustaqe).
+
+### `r glossary_labels("z_score")` {#z-score}
+
+Largësia me shenjë e një vlere nga një mesatare referuese, e shprehur në devijime standarde referuese: $z=(x-\text{mesatarja})/\text{SD}$.
+
+**Shembull:** Kundrejt një mesatareje referuese prej 4 orësh dhe një devijimi standard referues prej 2 orësh, 6 orë japin $z=(6-4)/2=1$. Vlera ndodhet një devijim standard referues mbi mesataren. [Kupto standardizimin](t01_descriptive.qmd#core-z-scores).
+
+## Probabiliteti dhe inferenca {#probability-and-inference}
+
+### `r glossary_labels("probability")` {#probability}
+
+Një numër nga 0 deri në 1 që përshkruan mundësinë e një ngjarjeje sipas një modeli të caktuar. Përcakto ngjarjen dhe modelin para se të interpretosh numrin.
+
+**Shembull:** Për një zar të rregullt me gjashtë faqe, probabiliteti që të bjerë 6 është $1/6$. Modeli i trajton gjashtë faqet si njësoj të mundshme. [Mëso gjuhën e rastësisë](t02_probability.qmd#çfarë-përshkruan-një-probabilitet).
+
+### `r glossary_labels("conditional_probability")` {#conditional-probability}
+
+Probabiliteti i një ngjarjeje kur dihet një kusht i caktuar. Në $P(A\mid B)$, $B$ është kushti dhe $A$ është ngjarja, probabiliteti i së cilës të intereson.
+
+**Shembull:** Nëse 12 nga 20 studentët që morën pjesë në një punëtori e kaluan testin, përpjesëtimi i vrojtuar i kalimit mes pjesëmarrësve është $12/20=0.60$. Kjo dallon nga pyetja se ç'pjesë e të gjithë studentëve mori pjesë. [Mbaje të qartë kushtin](t02_probability.qmd#core-conditional-probability).
+
+### `r glossary_labels("statistical_independence")` {#statistical-independence}
+
+Dy ngjarje janë të pavarura kur dijenia se njëra ka ndodhur nuk e ndryshon probabilitetin e tjetrës. Në mënyrë të barasvlershme, probabiliteti i përbashkët i tyre është prodhimi i probabiliteteve të veçanta.
+
+**Shembull:** Për hedhje të pavarura të një monedhe të rregullt, dijenia se në hedhjen e parë ra kokë e lë probabilitetin e kokës në hedhjen e dytë në 0.5. [Dallo pavarësinë nga përjashtimi i ndërsjellë](t02_probability.qmd#core-conditional-probability).
+
+### `r glossary_labels("sampling_distribution")` {#sampling-distribution}
+
+Shpërndarja e një statistike në kampione të përsëritura të marra me të njëjtën procedurë kampionimi. Ajo përshkruan si ndryshon një vlerësim nga një kampion te tjetri.
+
+**Shembull:** Përfytyro sikur merr vazhdimisht kampione prej 100 studentësh dhe llogarit çdo herë mesataren e pikëve. Shpërndarja e këtyre mesatareve është një shpërndarje kampionimi. Ajo dallon nga shpërndarja e pikëve individuale. [Lidh kampionet me pasigurinë](t02_probability.qmd#core-sampling-distributions).
+
+### `r glossary_labels("standard_error")` {#standard-error}
+
+Devijimi standard i shpërndarjes së kampionimit të një vlerësuesi, ose një vlerësim i tij. Ai përshkruan pasigurinë e një vlerësimi për shkak të kampionimit.
+
+**Shembull:** Për vrojtime të pavarura me devijim standard të kampionit 10 dhe $n=100$, gabimi standard i vlerësuar i mesatares është $10/\sqrt{100}=1$ pikë. SD-ja 10 përshkruan pikët individuale, ndërsa SE-ja 1 përshkruan pasigurinë e mesatares. [Krahaso gabimin standard me devijimin standard](t02_probability.qmd#core-sampling-distributions).
+
+### `r glossary_labels("null_hypothesis")` {#null-hypothesis}
+
+Pohimi referues që vlerëson një test hipoteze. Përmbajtja e tij varet nga pyetja dhe nuk është gjithmonë një pohim për dallim saktësisht zero.
+
+**Shembull:** Një test mund të përdorë $H_0:\mu=50$ si pohim referues për mesataren e pikëve në popullatë. Moshedhja poshtë e saj nuk vërteton se mesatarja është e barabartë me 50. [Kupto logjikën e testimit](t03_hypothesis-testing.qmd#shndërrimi-i-një-pyetjeje-kërkimore-në-hipoteza).
+
+### `r glossary_labels("alternative_hypothesis")` {#alternative-hypothesis}
+
+Pohimi që përcakton cilat devijime nga hipoteza zero janë të rëndësishme për testin. Drejtimi i tij duhet t'i përshtatet pyetjes kërkimore dhe të zgjidhet para shqyrtimit të rezultatit.
+
+**Shembull:** Kundrejt $H_0:\mu=50$, një alternativë dyanëshe është $H_1:\mu\ne50$. Alternativa njëanëshe $H_1:\mu>50$ shtron një pyetje tjetër. [Zgjidh pyetjen e testit](t03_hypothesis-testing.qmd#shndërrimi-i-një-pyetjeje-kërkimore-në-hipoteza).
+
+### `r glossary_labels("p_value")` {#p-value}
+
+Sipas modelit zero dhe supozimeve të testit, probabiliteti i një statistike testi të paktën po aq ekstreme sa ajo e vrojtuar, në drejtimin ose drejtimet që përcakton testi.
+
+**Shembull:** Vlera p prej 0.03 do të thotë se modeli zero i përcaktuar u cakton probabilitetin 0.03 rezultateve të paktën po aq ekstreme sipas atij testi. Kjo nuk do të thotë se hipoteza zero ka probabilitet 3% për të qenë e vërtetë. [Interpreto me kujdes vlerën p](t03_hypothesis-testing.qmd#core-p-value).
+
+### `r glossary_labels("confidence_interval")` {#confidence-interval}
+
+Një interval i prodhuar nga një procedurë që, sipas supozimeve të saj, synon ta përfshijë parametrin e popullatës me një normë të caktuar në kampione të përsëritura. Ai shpreh saktësinë e vlerësimit krahas pozicionit të tij.
+
+**Shembull:** Me vlerësim 50 sipas një modeli normal, gabim standard 2 dhe vlerë kritike 1.96, një interval është $50\pm1.96\cdot2=[46.08,53.92]$. Një procedurë besimi 95% synon ta përfshijë parametrin e fiksuar në 95% të kampioneve të përsëritura. Ajo nuk i cakton probabilitet 95% këtij intervali të fiksuar. [Kupto vlerësimin me interval](t03_hypothesis-testing.qmd#confidence-intervals).
+
+### `r glossary_labels("effect_size")` {#effect-size}
+
+Një përshkrim numerik i madhësisë së një dallimi ose lidhjeje. Interpretimi i saj kërkon njësinë e matjes ose standardizimin, kontekstin dhe pasigurinë e vlerësimit.
+
+**Shembull:** Një dallim mesataresh prej 4 pikësh është një efekt në njësinë fillestare të pikëve. Nëse 4 pikë kanë rëndësi varet nga ajo që mat shkalla dhe nga ndryshimi që do të kishte kuptim në atë fushë. Vetëm një vlerë e vogël p nuk e zgjidh këtë pyetje. [Dallo madhësinë nga rëndësia statistikore](t03_hypothesis-testing.qmd#madhësia-e-efektit-fuqia-statistikore-dhe-planifikimi-i-madhësisë-së-kampionit).
+
+## Lidhjet dhe modelet {#relationships-and-models}
+
+### `r glossary_labels("covariance")` {#covariance}
+
+Një përmbledhje e mënyrës si dy ndryshore sasiore devijojnë së bashku nga mesataret e tyre. Shenja e saj tregon drejtimin e ndryshimit të përbashkët, ndërsa madhësia varet nga njësitë e të dyja ndryshoreve.
+
+**Shembull:** Orët e studimit dhe pikët priren të kenë kovariancë pozitive kur orët mbi mesataren shoqërohen me pikë mbi mesataren. Kthimi i orëve në minuta e ndryshon madhësinë numerike të kovariancës. [Fillo me devijimet e çiftuara](t04_cov-corr.qmd#nga-një-shmangie-te-dy).
+
+### `r glossary_labels("correlation")` {#correlation}
+
+Korrelacioni i Pearson-it e standardizon kovariancën për të përmbledhur drejtimin dhe forcën e një lidhjeje lineare mes ndryshoreve sasiore. Ai varion nga $-1$ deri në $1$ dhe vetvetiu nuk vërteton shkakësi.
+
+**Shembull:** Një korrelacion pozitiv mes kohës së studimit dhe pikëve përshkruan një prirje lineare ngjitëse. Motivimi ose njohuritë paraprake mund të kontribuojnë gjithashtu. Një diagram shpërndarjeje mund të zbulojë modele që koeficienti nuk i tregon. [Lexo korrelacionin bashkë me diagramin e shpërndarjes](t04_cov-corr.qmd#core-correlation).
+
+### `r glossary_labels("predictor")` {#predictor}
+
+Një ndryshore që përdoret për të shpjeguar ose parashikuar rezultatin në një model. Ky emërtim përcakton rolin e ndryshores në model dhe nuk provon se ajo e shkakton rezultatin.
+
+**Shembull:** Një regresion mund t'i përdorë orët e studimit si ndryshore parashikuese të pikëve të testit. Kjo ndryshore jep vlerën hyrëse për ekuacionin e përshtatur. [Dallo rolet në model](t05_simple-regression.qmd#një-ndryshore-parashikuese-një-rezultat-një-mesatare-e-kushtëzuar).
+
+### `r glossary_labels("outcome")` {#outcome}
+
+Ndryshorja, vlerat e së cilës modeli synon t'i shpjegojë ose parashikojë. E njëjta ndryshore e matur mund të ketë një rol tjetër në një pyetje tjetër kërkimore.
+
+**Shembull:** Pikët e testit janë ndryshorja e rezultatit kur i modelon ato nga orët e studimit. Vlerat e përshtatura dhe rezidualet e modelit shprehen në pikë testi. [Formulo një pyetje regresioni](t05_simple-regression.qmd#një-ndryshore-parashikuese-një-rezultat-një-mesatare-e-kushtëzuar).
+
+### `r glossary_labels("regression")` {#regression}
+
+Një mënyrë për të modeluar si lidhet mesatarja e kushtëzuar e një ndryshoreje rezultati me një ose më shumë ndryshore parashikuese. Modeli i përshtatur jep parashikime, ndërsa rezidualet tregojnë devijimet e mbetura të vrojtimeve.
+
+**Shembull:** Në $\hat{y}=50+3x$, katër orë studimi japin pikët e përshtatura $50+3\cdot4=62$. Pjerrësia përshkruan 3 pikë të përshtatura shtesë për çdo orë sipas modelit. [Kupto një vijë të përshtatur](t05_simple-regression.qmd#si-e-zgjedh-vijën-metoda-e-zakonshme-e-katrorëve-më-të-vegjël).
+
+### `r glossary_labels("residual")` {#residual}
+
+Rezultati i vrojtuar minus vlera e tij e përshtatur: $e=y-\hat{y}$. Shenja e tij tregon në cilën anë të parashikimit të përshtatur ndodhet vrojtimi.
+
+**Shembull:** Një rezultat i vrojtuar 70 dhe një rezultat i përshtatur 68 japin rezidualin $70-68=2$ pikë. Reziduali vrojtohet pas përshtatjes, ndërsa gabimi i modelit në popullatë është një madhësi tjetër. [Lexo vlerat e përshtatura dhe rezidualet](t05_simple-regression.qmd#core-regression-residuals).
+
+### `r glossary_labels("coefficient_of_determination")` {#coefficient-of-determination}
+
+Për metodën e zakonshme të katrorëve më të vegjël me intercept, $R^2$ e krahason shumën e katrorëve të rezidualeve me shumën e përgjithshme të katrorëve rreth mesatares së rezultatit. Ai përshkruan pjesën e ndryshueshmërisë së rezultatit në kampion që përfaqëson modeli i përshtatur.
+
+**Shembull:** $R^2=0.36$ do të thotë se modeli përfaqëson 36% të ndryshueshmërisë së rezultatit në këtë kampion kundrejt modelit referues vetëm me intercept. Kjo nuk vërteton shkakësi dhe nuk garanton parashikime po aq të mira në të dhëna të reja. [Kupto ndryshueshmërinë e shpjeguar](t05_simple-regression.qmd#nga-një-rezidual-te-ndryshueshmëria-që-shpjegon-modeli).
+
+### `r glossary_labels("partial_correlation")` {#partial-correlation}
+
+Korrelacioni mes dy ndryshoreve pasi secila është përshtatur në mënyrë lineare për të njëjtat ndryshore kontrolli të përcaktuara. Ai mund të llogaritet si korrelacion mes rezidualeve të regresionit.
+
+**Shembull:** Për të shqyrtuar ushtrimin dhe pikët duke marrë parasysh njohuritë paraprake, përshtat një regresion të ushtrimit mbi njohuritë paraprake dhe një tjetër të pikëve mbi njohuritë paraprake. Pastaj llogarit korrelacionin mes dy grupeve të rezidualeve. Kjo përshtatje nuk i heq të gjitha shpjegimet e tjera të mundshme. [Kupto çfarë bën përshtatja statistikore](t06_partial-corr.qmd#core-partial-correlation).
+
+### `r glossary_labels("dummy_coding")` {#dummy-coding}
+
+Përfaqësimi i një ndryshoreje parashikuese kategorike përmes ndryshoreve treguese. Me intercept dhe një kategori referuese, $k$ grupe zakonisht kërkojnë $k-1$ ndryshore treguese.
+
+**Shembull:** Për formatet A, B dhe C, përdor një ndryshore treguese për B dhe një për C. Për A, të dy treguesit kanë vlerën 0, ndaj A shërben si referencë për dy krahasimet mes grupeve. [Lexo ekuacionet për secilin grup](t07_multiple-regression.qmd#core-categorical-predictors).
+
+### `r glossary_labels("interaction")` {#interaction}
+
+Një model lidhjeje ku marrëdhënia mes një ndryshoreje parashikuese dhe rezultatit varet nga një ndryshore tjetër parashikuese. Efektet përkatëse duhen lexuar bashkë me vlerat për të cilat vlejnë.
+
+**Shembull:** Nëse pjerrësia për orët e studimit është 2 për formatin A dhe 5 për formatin B, dallimi mes pjerrësive është 3 pikë për orë. Një pjerrësi e vetme e përbashkët do ta humbiste këtë dallim mes grupeve në marrëdhënie. [Interpreto një ndërveprim](t07_multiple-regression.qmd#core-interactions).
+
+### `r glossary_labels("analysis_of_variance")` {#analysis-of-variance}
+
+Një mënyrë e bazuar në model për t'i krahasuar mesataret e grupeve përmes ndryshueshmërisë mes dhe brenda grupeve. Testi i përgjithshëm F me një faktor pyet nëse të gjitha mesataret e popullatave janë të barabarta sipas supozimeve të modelit.
+
+**Shembull:** Krahasimi i tre formateve të seminarit në një test të përgjithshëm mund të japë prova se jo të gjitha mesataret janë të barabarta. Për të përcaktuar dallime mes grupeve të veçanta duhen kontraste ose krahasime pasuese të përshtatshme. [Lidh krahasimet mes grupeve me ndryshueshmërinë](t08_anova.qmd#pyetja-dhe-hipotezat-e-anova-s-njëfaktoriale).
+
+## Vazhdo mësimin {#keep-learning}
+
+Nëse disa zëra janë të panjohur, [fillo me statistikën përshkruese](t01_descriptive.qmd) dhe përdore këtë fjalorth krahas mësimit. Për një pyetje të caktuar nga kursi, ndiq lidhjen e mësimit në zërin përkatës dhe puno fillimisht me hyrjen e udhëzuar para hollësive opsionale. Përkufizimet, shënimi dhe kërkesat e vlerësimit në kursin tënd mbeten pika e referimit për studimet e tua.

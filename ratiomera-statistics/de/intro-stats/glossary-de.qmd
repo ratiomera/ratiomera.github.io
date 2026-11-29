@@ -1,0 +1,234 @@
+---
+title: "Statistikglossar"
+subtitle: "Eine erste Erklärung, ein Beispiel und der Weg zur Lektion"
+pagetitle: "Statistikglossar | Ratiomera Statistics"
+title-prefix: ""
+description: "Verstehe 33 zentrale Statistikbegriffe auf Deutsch anhand verständlicher Definitionen, kleiner Beispiele und Links zu den Lektionen."
+lang: de-CH
+toc: true
+toc-depth: 2
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+glossary_locale <- "de"
+source("../../_shared/glossary-labels.R", local = knitr::knit_global())
+```
+
+Nutze dieses Glossar, wenn ein Begriff dein Verständnis unterbricht. Lies die kurze Erklärung, denke das Beispiel durch und folge dem Link zur Lektion, wenn du den Zusammenhang oder einen Rechenweg brauchst. Die Einträge folgen der Lernsequenz, damit auch sichtbar wird, wie eine Idee die nächste vorbereitet.
+
+Die Einträge verwenden deutsche Fachbegriffe. Über die Sprachauswahl oben gelangst du zum englischen oder albanischen Glossar. Unklare Bezeichnungen kannst du über den [Statistikkontakt](../pages/contact-statistics-de.qmd) melden. Die Beispiele sind bewusst klein und fiktiv.
+
+[Kurs beginnen](t01_descriptive.qmd){.dl-btn} [Lernsequenz ansehen](overview-intro-stats-de.qmd){.dl-btn .secondary}
+
+## Daten und Beschreibung {#data-and-description}
+
+### `r glossary_labels("population")` {#population}
+
+Die vollständige Gruppe, auf die sich eine Forschungsfrage bezieht. Lege zuerst fest, wer oder was dazugehört, bevor du entscheidest, wen oder was du beobachtest.
+
+**Beispiel:** Betrifft deine Frage alle Erstsemester einer Universität in diesem Jahr, bilden diese Studierenden die Grundgesamtheit. Eine von dir befragte Klasse ist nur ein Teil davon. [Stichproben und Grundgesamtheiten verstehen](t02_probability.qmd#core-sampling).
+
+### `r glossary_labels("sample")` {#sample}
+
+Die Fälle, die tatsächlich in eine Untersuchung aufgenommen wurden. Du kannst diese Fälle direkt beschreiben. Für eine Verallgemeinerung darüber hinaus musst du berücksichtigen, wie sie ausgewählt wurden.
+
+**Beispiel:** Du erfasst die Lernstunden von 100 Studierenden. Diese 100 Personen bilden deine Stichprobe, auch wenn deine Frage Tausende von Studierenden betrifft. [Stichprobenziehung kennenlernen](t02_probability.qmd#core-sampling).
+
+### `r glossary_labels("variable")` {#variable}
+
+Ein Merkmal, das für jeden Fall erfasst wird. In einem rechteckigen Datensatz steht üblicherweise eine Spalte für eine Variable und eine Zeile für einen Fall.
+
+**Beispiel:** Lernstunden und Testergebnis sind zwei Variablen, die bei denselben Studierenden gemessen werden. Die Zahl 6 in der Spalte der Lernstunden ist der Wert einer bestimmten Person. [Einen Datensatz lesen](t01_descriptive.qmd#von-der-empirischen-forschung-zum-analysierbaren-datensatz).
+
+### `r glossary_labels("descriptive_statistics")` {#descriptive-statistics}
+
+Verfahren, mit denen du vorhandene Beobachtungen ordnest und zusammenfasst. Dazu gehören Tabellen, Grafiken sowie Kennwerte für die Lage und Streuung.
+
+**Beispiel:** Der Mittelwert der Testergebnisse und ein Histogramm beschreiben deine Stichprobe. Daraus allein ergibt sich noch kein gesicherter Mittelwert für alle Studierenden der Universität. [Mit der Beschreibung beginnen](t01_descriptive.qmd#einführung-warum-wir-mit-deskriptiver-statistik-beginnen).
+
+### `r glossary_labels("measurement_level")` {#measurement-level}
+
+Die Bedeutung der Werte einer Variable und die Vergleiche oder Berechnungen, die diese Bedeutung erhalten. Kategorienamen, geordnete Kategorien und gemessene Grössen erlauben unterschiedliche Zusammenfassungen.
+
+**Beispiel:** Ein Code von 1 oder 2 für das Tutoriumsformat bezeichnet eine Gruppe. Der Durchschnitt dieser Codes misst keine Menge an Tutoriumsformat. Bei Lernstunden lassen sich dagegen numerische Abstände sinnvoll vergleichen. [Messniveaus vergleichen](t01_descriptive.qmd#core-measurement).
+
+### `r glossary_labels("mean")` {#mean}
+
+Die Summe der beobachteten Werte, geteilt durch ihre Anzahl. Der Mittelwert beschreibt einen Gleichgewichtspunkt und reagiert empfindlich auf ungewöhnlich grosse oder kleine Werte.
+
+**Beispiel:** Für die Lernstunden $2,4,4,6$ beträgt der Mittelwert $(2+4+4+6)/4=4$ Stunden. [Lagemasse verstehen](t01_descriptive.qmd#mittelwert).
+
+### `r glossary_labels("median")` {#median}
+
+Die mittlere Position der geordneten Werte. Bei einer geraden Anzahl numerischer Beobachtungen wird der Median üblicherweise als Mittelwert der beiden mittleren Werte berechnet.
+
+**Beispiel:** Bei $2,4,4,6$ sind die beiden mittleren Werte 4 und 4. Der Median beträgt deshalb 4 Stunden. Ein weiter entfernter grösster Wert verändert diese mittleren Positionen nicht. [Median und Mittelwert vergleichen](t01_descriptive.qmd#median).
+
+### `r glossary_labels("mode")` {#mode}
+
+Ein Wert oder eine Kategorie mit der höchsten beobachteten Häufigkeit. Mehrere Werte können dieselbe höchste Häufigkeit besitzen.
+
+**Beispiel:** Bei $2,4,4,6$ ist der Modalwert 4. Bei $2,2,4,4,6$ sind sowohl 2 als auch 4 Modalwerte. [Den Modalwert kennenlernen](t01_descriptive.qmd#modalwert).
+
+### `r glossary_labels("variance")` {#variance}
+
+Ein Kennwert für die quadrierten Abstände vom Mittelwert. Die Stichprobenvarianz, mit der die Varianz der Grundgesamtheit geschätzt wird, teilt die Summe der quadrierten Abweichungen durch $n-1$.
+
+**Beispiel:** Für $2,4,4,6$ beträgt der Mittelwert 4 und die Summe der quadrierten Abweichungen 8. Die Stichprobenvarianz ist $8/3\approx2.67$ quadrierte Stunden. [Streuung verstehen](t01_descriptive.qmd#varianz).
+
+### `r glossary_labels("standard_deviation")` {#standard-deviation}
+
+Die Quadratwurzel der Varianz. Sie drückt die Streuung der Beobachtungen in der ursprünglichen Einheit der Variable aus.
+
+**Beispiel:** Die Stichprobenvarianz von $8/3$ quadrierten Stunden ergibt eine Stichprobenstandardabweichung von $\sqrt{8/3}\approx1.63$ Stunden. Sie beschreibt Unterschiede zwischen den Beobachtungen. [Streuungsmasse vergleichen](t01_descriptive.qmd#standardabweichung).
+
+### `r glossary_labels("interquartile_range")` {#interquartile-range}
+
+Der Abstand vom ersten zum dritten Quartil, $IQR=Q_3-Q_1$. Er beschreibt die Breite der mittleren Hälfte einer Verteilung und reagiert weniger empfindlich auf extreme Beobachtungen als die gesamte Spannweite.
+
+**Beispiel:** Hat eine Punkteverteilung die Quartile $Q_1=40$ und $Q_3=60$, beträgt ihr IQR 20 Punkte. Programme können Quartile unterschiedlich berechnen, weshalb sich Ergebnisse bei kleinen Stichproben unterscheiden können. [Quartile und Boxplots lesen](t01_descriptive.qmd#interquartilsabstand-und-whisker-im-boxplot).
+
+### `r glossary_labels("z_score")` {#z-score}
+
+Der vorzeichenbehaftete Abstand eines Wertes von einem Referenzmittelwert, ausgedrückt in Referenzstandardabweichungen: $z=(x-\text{Mittelwert})/\text{SD}$.
+
+**Beispiel:** Bei einem Referenzmittelwert von 4 Stunden und einer Referenzstandardabweichung von 2 Stunden ergeben 6 Stunden den Wert $z=(6-4)/2=1$. Der Wert liegt eine Referenzstandardabweichung über dem Mittelwert. [Standardisierung verstehen](t01_descriptive.qmd#core-z-scores).
+
+## Wahrscheinlichkeit und Inferenz {#probability-and-inference}
+
+### `r glossary_labels("probability")` {#probability}
+
+Eine Zahl zwischen 0 und 1, welche die Chance eines Ereignisses unter einem bestimmten Modell beschreibt. Benenne zuerst das Ereignis und das Modell, bevor du die Zahl interpretierst.
+
+**Beispiel:** Bei einem fairen sechsseitigen Würfel beträgt die Wahrscheinlichkeit einer 6 genau $1/6$. Das Modell behandelt die sechs Seiten als gleich wahrscheinlich. [Die Sprache des Zufalls lernen](t02_probability.qmd#was-beschreibt-eine-wahrscheinlichkeit).
+
+### `r glossary_labels("conditional_probability")` {#conditional-probability}
+
+Die Wahrscheinlichkeit eines Ereignisses unter einer bekannten Bedingung. In $P(A\mid B)$ ist $B$ die Bedingung und $A$ das Ereignis, dessen Wahrscheinlichkeit dich interessiert.
+
+**Beispiel:** Bestehen 12 von 20 Workshopteilnehmenden einen Test, beträgt der beobachtete Anteil der bestandenen Tests unter den Teilnehmenden $12/20=0.60$. Das ist eine andere Frage als der Anteil aller Studierenden, die teilgenommen haben. [Die Bedingung klar benennen](t02_probability.qmd#core-conditional-probability).
+
+### `r glossary_labels("statistical_independence")` {#statistical-independence}
+
+Zwei Ereignisse sind unabhängig, wenn das Wissen um das Eintreten des einen die Wahrscheinlichkeit des anderen nicht verändert. Gleichbedeutend damit ist, dass ihre gemeinsame Wahrscheinlichkeit dem Produkt ihrer Einzelwahrscheinlichkeiten entspricht.
+
+**Beispiel:** Bei unabhängigen Würfen einer fairen Münze bleibt die Wahrscheinlichkeit für Kopf im zweiten Wurf bei 0.5, wenn der erste Wurf Kopf ergab. [Unabhängigkeit und Ausschluss unterscheiden](t02_probability.qmd#core-conditional-probability).
+
+### `r glossary_labels("sampling_distribution")` {#sampling-distribution}
+
+Die Verteilung eines Stichprobenkennwerts über wiederholte Stichproben aus demselben Auswahlverfahren. Sie beschreibt, wie eine Schätzung zwischen Stichproben schwankt.
+
+**Beispiel:** Stell dir vor, du ziehst wiederholt Stichproben von je 100 Studierenden und berechnest jedes Mal den Mittelwert der Testergebnisse. Die Verteilung dieser Mittelwerte ist eine Stichprobenverteilung. Sie unterscheidet sich von der Verteilung einzelner Testergebnisse. [Stichproben und Unsicherheit verbinden](t02_probability.qmd#core-sampling-distributions).
+
+### `r glossary_labels("standard_error")` {#standard-error}
+
+Die Standardabweichung der Stichprobenverteilung eines Schätzers oder eine Schätzung davon. Sie beschreibt die Unsicherheit einer Schätzung aufgrund der Stichprobenziehung.
+
+**Beispiel:** Bei unabhängigen Beobachtungen mit einer Stichprobenstandardabweichung von 10 und $n=100$ beträgt der geschätzte Standardfehler des Mittelwerts $10/\sqrt{100}=1$ Punkt. Die SD von 10 beschreibt einzelne Ergebnisse, während der SE von 1 die Unsicherheit des Mittelwerts beschreibt. [Standardfehler und Standardabweichung vergleichen](t02_probability.qmd#core-sampling-distributions).
+
+### `r glossary_labels("null_hypothesis")` {#null-hypothesis}
+
+Die Referenzbehauptung, die ein Hypothesentest prüft. Ihr Inhalt richtet sich nach der Fragestellung und muss nicht immer genau null Unterschied behaupten.
+
+**Beispiel:** Ein Test kann $H_0:\mu=50$ als Referenzbehauptung über den Mittelwert der Grundgesamtheit verwenden. Wird sie nicht verworfen, ist damit nicht nachgewiesen, dass der Mittelwert 50 beträgt. [Die Testlogik verstehen](t03_hypothesis-testing.qmd#eine-forschungsfrage-in-hypothesen-übersetzen).
+
+### `r glossary_labels("alternative_hypothesis")` {#alternative-hypothesis}
+
+Die Behauptung, die festlegt, welche Abweichungen von der Nullhypothese für den Test relevant sind. Ihre Richtung sollte zur Forschungsfrage passen und vor der Betrachtung des Ergebnisses gewählt werden.
+
+**Beispiel:** Zu $H_0:\mu=50$ lautet eine zweiseitige Alternative $H_1:\mu\ne50$. Die einseitige Alternative $H_1:\mu>50$ stellt eine andere Frage. [Die Testfrage festlegen](t03_hypothesis-testing.qmd#eine-forschungsfrage-in-hypothesen-übersetzen).
+
+### `r glossary_labels("p_value")` {#p-value}
+
+Unter dem Nullmodell und den Annahmen des Tests die Wahrscheinlichkeit einer mindestens so extremen Prüfgrösse wie der beobachteten, in der oder den vom Test festgelegten Richtungen.
+
+**Beispiel:** Ein p-Wert von 0.03 bedeutet, dass das festgelegte Nullmodell Ergebnissen, die nach diesem Test mindestens so extrem sind, eine Wahrscheinlichkeit von 0.03 zuordnet. Er bedeutet nicht, dass die Nullhypothese mit einer Wahrscheinlichkeit von 3% wahr ist. [Einen p-Wert sorgfältig interpretieren](t03_hypothesis-testing.qmd#core-p-value).
+
+### `r glossary_labels("confidence_interval")` {#confidence-interval}
+
+Ein Bereich aus einem Verfahren, das einen Parameter der Grundgesamtheit unter seinen Annahmen bei wiederholten Stichproben mit einer festgelegten Rate überdecken soll. Das Intervall zeigt neben der Lage der Schätzung auch deren Präzision.
+
+**Beispiel:** Mit einer Schätzung von 50 im Normalmodell, einem Standardfehler von 2 und dem kritischen Wert 1.96 ergibt sich $50\pm1.96\cdot2=[46.08,53.92]$. Ein 95%-Konfidenzverfahren soll den festen Parameter in 95% der wiederholten Stichproben überdecken. Es ordnet diesem festen Intervall keine Wahrscheinlichkeit von 95% zu. [Intervallschätzung verstehen](t03_hypothesis-testing.qmd#confidence-intervals).
+
+### `r glossary_labels("effect_size")` {#effect-size}
+
+Eine numerische Beschreibung der Grösse eines Unterschieds oder Zusammenhangs. Für ihre Interpretation brauchst du die Masseinheit oder Standardisierung, den Kontext und ihre Unsicherheit.
+
+**Beispiel:** Ein Mittelwertsunterschied von 4 Punkten beschreibt einen Effekt in der ursprünglichen Einheit der Punkteskala. Ob 4 Punkte bedeutsam sind, hängt davon ab, was die Skala misst und welche Veränderung inhaltlich relevant wäre. Ein kleiner p-Wert allein beantwortet diese Frage nicht. [Ausmass und Signifikanz unterscheiden](t03_hypothesis-testing.qmd#effektgrösse-teststärke-und-planung-des-stichprobenumfangs).
+
+## Zusammenhänge und Modelle {#relationships-and-models}
+
+### `r glossary_labels("covariance")` {#covariance}
+
+Ein Kennwert dafür, wie zwei quantitative Variablen gemeinsam von ihren Mittelwerten abweichen. Das Vorzeichen zeigt die Richtung der gemeinsamen Variation, während die Grösse von den Einheiten beider Variablen abhängt.
+
+**Beispiel:** Lernstunden und Testergebnisse weisen tendenziell eine positive Kovarianz auf, wenn überdurchschnittliche Lernstunden mit überdurchschnittlichen Ergebnissen einhergehen. Die Umrechnung von Stunden in Minuten verändert die numerische Grösse der Kovarianz. [Mit gepaarten Abweichungen beginnen](t04_cov-corr.qmd#von-einer-abweichung-zu-zwei-abweichungen).
+
+### `r glossary_labels("correlation")` {#correlation}
+
+Die Pearson-Korrelation standardisiert die Kovarianz und beschreibt Richtung und Stärke eines linearen Zusammenhangs zwischen quantitativen Variablen. Sie reicht von $-1$ bis $1$ und weist für sich allein keine Kausalität nach.
+
+**Beispiel:** Eine positive Korrelation zwischen Lernzeit und Testergebnis beschreibt eine aufwärtsgerichtete lineare Tendenz. Motivation oder Vorwissen könnten ebenfalls beitragen. Ein Streudiagramm kann Muster zeigen, die der Koeffizient übersieht. [Korrelation zusammen mit dem Streudiagramm lesen](t04_cov-corr.qmd#core-correlation).
+
+### `r glossary_labels("predictor")` {#predictor}
+
+Eine Variable, mit der ein Modell eine Ergebnisvariable erklärt oder vorhersagt. Die Bezeichnung beschreibt die Rolle im Modell und belegt keine kausale Wirkung auf das Ergebnis.
+
+**Beispiel:** Eine Regression kann Lernstunden als Prädiktor des Testergebnisses verwenden. Der Prädiktor liefert den Eingabewert für die angepasste Gleichung. [Modellrollen unterscheiden](t05_simple-regression.qmd#ein-prädiktor-ein-ergebnis-ein-bedingter-mittelwert).
+
+### `r glossary_labels("outcome")` {#outcome}
+
+Die Variable, deren Werte das Modell erklären oder vorhersagen soll. Dieselbe gemessene Variable kann bei einer anderen Forschungsfrage eine andere Rolle übernehmen.
+
+**Beispiel:** Das Testergebnis ist die Ergebnisvariable, wenn du es anhand von Lernstunden modellierst. Die angepassten Werte und Residuen des Modells werden in Testpunkten ausgedrückt. [Eine Regressionsfrage formulieren](t05_simple-regression.qmd#ein-prädiktor-ein-ergebnis-ein-bedingter-mittelwert).
+
+### `r glossary_labels("regression")` {#regression}
+
+Ein Verfahren, das den bedingten Mittelwert einer Ergebnisvariable in Beziehung zu einem oder mehreren Prädiktoren modelliert. Das angepasste Modell liefert Vorhersagen, während Residuen die verbleibenden Abweichungen der Beobachtungen zeigen.
+
+**Beispiel:** Bei $\hat{y}=50+3x$ ergeben vier Lernstunden den angepassten Wert $50+3\cdot4=62$ Punkte. Die Steigung beschreibt im Modell 3 zusätzliche angepasste Punkte pro Stunde. [Eine angepasste Gerade verstehen](t05_simple-regression.qmd#wie-die-gewöhnliche-methode-der-kleinsten-quadrate-die-gerade-auswählt).
+
+### `r glossary_labels("residual")` {#residual}
+
+Der beobachtete Wert der Ergebnisvariable minus sein angepasster Wert: $e=y-\hat{y}$. Das Vorzeichen zeigt, auf welcher Seite der Modellvorhersage die Beobachtung liegt.
+
+**Beispiel:** Ein beobachtetes Ergebnis von 70 und ein angepasster Wert von 68 ergeben ein Residuum von $70-68=2$ Punkten. Ein Residuum lässt sich nach der Anpassung beobachten. Der Fehler im Populationsmodell ist eine andere Grösse. [Angepasste Werte und Residuen lesen](t05_simple-regression.qmd#core-regression-residuals).
+
+### `r glossary_labels("coefficient_of_determination")` {#coefficient-of-determination}
+
+Bei einer Regression mit Achsenabschnitt nach der Methode der kleinsten Quadrate vergleicht $R^2$ die residuale Quadratsumme mit der gesamten Quadratsumme um den Mittelwert der Ergebnisvariable. Es beschreibt den Anteil der Variation in der Stichprobe, den das angepasste Modell abbildet.
+
+**Beispiel:** $R^2=0.36$ bedeutet, dass das Modell 36% der Variation der Ergebnisvariable in dieser Stichprobe gegenüber einem Referenzmodell nur mit Achsenabschnitt abbildet. Es weist keine Kausalität nach und garantiert keine gleich guten Vorhersagen für neue Daten. [Erklärte Variation verstehen](t05_simple-regression.qmd#von-einem-residuum-zur-erklärten-variation-des-modells).
+
+### `r glossary_labels("partial_correlation")` {#partial-correlation}
+
+Die Korrelation zwischen zwei Variablen, nachdem beide um den linearen Zusammenhang mit denselben festgelegten Kontrollvariablen bereinigt wurden. Sie lässt sich als Korrelation von Regressionsresiduen berechnen.
+
+**Beispiel:** Um Übung und Testergebnis unter Berücksichtigung von Vorwissen zu untersuchen, regressierst du sowohl Übung als auch Testergebnis auf Vorwissen. Danach korrelierst du die beiden Reihen von Residuen. Diese Bereinigung beseitigt nicht jede mögliche Alternativerklärung. [Statistische Kontrolle einordnen](t06_partial-corr.qmd#core-partial-correlation).
+
+### `r glossary_labels("dummy_coding")` {#dummy-coding}
+
+Die Darstellung eines kategorialen Prädiktors durch Indikatorvariablen. Bei einem Modell mit Achsenabschnitt und einer Referenzkategorie benötigen $k$ Gruppen üblicherweise $k-1$ Indikatoren.
+
+**Beispiel:** Für die Formate A, B und C verwendest du einen Indikator für B und einen für C. Bei A sind beide Indikatoren 0. A bildet damit die Referenz für die beiden Gruppenvergleiche. [Gruppenspezifische Gleichungen lesen](t07_multiple-regression.qmd#core-categorical-predictors).
+
+### `r glossary_labels("interaction")` {#interaction}
+
+Ein Muster im Modell, bei dem der Zusammenhang zwischen einem Prädiktor und der Ergebnisvariable von einem anderen Prädiktor abhängt. Die betreffenden Effekte müssen zusammen mit den Werten gelesen werden, für die sie gelten.
+
+**Beispiel:** Beträgt die Steigung der Lernstunden für Format A genau 2 und für Format B genau 5, liegt der Steigungsunterschied bei 3 Punkten pro Stunde. Eine einzige gemeinsame Steigung würde diesen Gruppenunterschied im Zusammenhang verfehlen. [Eine Interaktion interpretieren](t07_multiple-regression.qmd#core-interactions).
+
+### `r glossary_labels("analysis_of_variance")` {#analysis-of-variance}
+
+Ein modellbasiertes Verfahren zum Vergleich von Gruppenmittelwerten anhand der Variation zwischen und innerhalb der Gruppen. Der einfaktorielle globale F-Test fragt unter den Modellannahmen, ob alle Mittelwerte der Grundgesamtheiten gleich sind.
+
+**Beispiel:** Ein gemeinsamer Test für drei Tutoriumsformate kann Hinweise darauf liefern, dass nicht alle Mittelwerte gleich sind. Für Aussagen über bestimmte Gruppenunterschiede brauchst du geeignete Kontraste oder anschliessende Vergleiche. [Gruppenvergleiche und Variation verbinden](t08_anova.qmd#die-frage-und-die-hypothesen-der-einfaktoriellen-anova).
+
+## Weiterlernen {#keep-learning}
+
+Sind mehrere Einträge neu für dich, [beginne mit der deskriptiven Statistik](t01_descriptive.qmd) und nutze dieses Glossar neben der Lektion. Folge bei einer konkreten Kursfrage dem Lektionslink des passenden Eintrags und arbeite den geführten Einstieg vor den optionalen Details durch. Die Definitionen, Schreibweisen und Prüfungsanforderungen deines eigenen Kurses bleiben für dein Studium massgebend.

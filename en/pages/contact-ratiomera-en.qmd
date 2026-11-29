@@ -1,0 +1,85 @@
+---
+title: "Contact"
+subtitle: "The shared contact point for Ratiomera"
+pagetitle: "Contact | Ratiomera"
+title-prefix: ""
+description: "Contact Ratiomera about organizational questions, collaboration ideas, branch content, corrections, feedback, or future curriculum suggestions."
+toc: false
+---
+
+::: {.section-intro .fade-in}
+Ratiomera is developed and maintained by volunteers. This page separates inquiries so that a message reaches the part of the project that can respond most usefully.
+
+Use the general contact for questions about Ratiomera as a project, collaboration, institutional communication, or ideas that concern both branches. Use a branch contact for a correction, unclear explanation, content suggestion, accessibility observation, or other question tied specifically to Statistics or Mathematics. Use the volunteering contact when you want to offer time, language knowledge, subject expertise, accessibility review, design, or technical help.
+:::
+
+---
+
+## General Inquiries
+
+<div class="contact-grid">
+<article class="contact-card">
+<h3>General inquiries</h3>
+<p>For organizational questions, collaboration ideas, institutional communication, and general feedback.</p>
+[{{< var contact.info >}}](mailto:{{< var contact.info >}}){.contact-address}
+</article>
+</div>
+
+---
+
+## Branch-Specific Inquiries
+
+<div class="contact-grid">
+<article class="contact-card">
+<h3>Ratiomera Statistics</h3>
+<p>For corrections, unclear explanations, curriculum feedback, accessibility observations, source questions, and other inquiries about Ratiomera Statistics.</p>
+[{{< var contact.statistics >}}](mailto:{{< var contact.statistics >}}){.contact-address}
+</article>
+<article class="contact-card">
+<h3>Ratiomera Mathematics</h3>
+<p>For future curriculum suggestions, interest from teachers or institutions, and questions about planned development.</p>
+[{{< var contact.mathematics >}}](mailto:{{< var contact.mathematics >}}){.contact-address}
+</article>
+</div>
+
+---
+
+## Volunteering
+
+<div class="contact-grid">
+<article class="contact-card">
+<h3>Volunteer with Ratiomera</h3>
+<p>For offers of subject review, language support, accessibility work, design, development, testing, or another clearly described contribution.</p>
+[{{< var contact.volunteering >}}](mailto:{{< var contact.volunteering >}}){.contact-address}
+</article>
+</div>
+
+---
+
+## LinkedIn
+
+<div class="contact-grid">
+<article class="contact-card">
+<h3>Follow Ratiomera</h3>
+<p>Follow Ratiomera on LinkedIn for project updates published in English, German, and Albanian. For questions, corrections, or collaboration inquiries, use the email routes on this page.</p>
+[Visit Ratiomera on LinkedIn]({{< var social.linkedin >}}){.contact-channel-link target="_blank" rel="noopener noreferrer" aria-label="Visit Ratiomera on LinkedIn (opens in a new tab)"}
+</article>
+</div>
+
+---
+
+## Team
+
+[Krenar Sherifi](https://www.linkedin.com/in/krenar-sherifi/){.team-name target="_blank" rel="noopener noreferrer"}
+
+---
+
+## Volunteer Availability
+
+::: {.contact-note}
+Ratiomera is run by volunteers. The contact addresses are active, and messages are read as volunteer time allows. Response times depend on the question. For urgent advice about an assessment, contact your teaching team or institution directly.
+
+A clear message will help the team understand the request without unnecessary follow-up. For a correction or accessibility issue, include the exact page link and section, describe what seems unclear or incorrect, and, for a display problem, mention the device and browser you used. For a collaboration or volunteering inquiry, explain briefly what you would like to contribute, which branch or language it concerns, and whether the idea requires an answer by a particular date. Please do not send sensitive personal information, confidential student records, or unpublished assessment material.
+
+The addresses shown on this page are active and route messages to the appropriate project mailbox or folder. A delayed response reflects the practical limits of a volunteer team working carefully across several parts of the platform. Thoughtful corrections and offers of help still matter.
+:::

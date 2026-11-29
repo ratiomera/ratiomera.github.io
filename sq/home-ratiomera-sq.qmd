@@ -1,0 +1,51 @@
+---
+pagetitle: "Ratiomera | Mësim i hapur në statistikë dhe matematikë"
+title-prefix: ""
+description: "Ratiomera është një platformë qendrore e të nxënit, e ndërtuar nga vullnetarë, për arsimim të qartë, rigoroz dhe praktik në statistikë dhe matematikë."
+lang: sq
+toc: false
+---
+
+::: {.home-intro}
+# Kupto statistikën, hap pas hapi.
+
+Kupto idetë e kursit tënd të parë të statistikës përmes shpjegimeve të qarta, shembujve të zgjidhur dhe ushtrimeve me ritmin tënd.
+
+::: {.btn-row .hero-actions}
+[Fillo me bazat](../ratiomera-statistics/sq/intro-stats/t01_descriptive.qmd){.dl-btn}
+[Gjej një temë](#topic-finder){.dl-btn .secondary}
+:::
+
+[Përdorim falas · Nuk kërkohet llogari · Shembuj ndërveprues · Ndërtuar nga vullnetarë]{.home-access-note}
+:::
+
+::: {.home-study-route}
+## Rruga jote nëpër çdo temë {#how-to-study}
+
+::: {.home-study-steps}
+1. **Kupto.** Lexo Teorinë, pastaj ndiq Shembullin e simuluar.
+2. **Provo.** Përpiqu ta zgjidhësh ushtrimin e parë të shënuar para se ta hapësh zgjidhjen.
+3. **Përsërit.** Përdor Përmbledhjen dhe shënimet e tua. Kthehu te një ushtrim tjetër kur dëshiron të ushtrohesh më shumë.
+:::
+:::
+
+## Çfarë dëshiron të kuptosh? {#topic-finder}
+
+Ndiq temat me radhë ose gjej idenë që të duhet për mësimin e sotëm.
+
+```{r}
+#| echo: false
+#| results: asis
+source("../ratiomera-statistics/_shared/render-topic-finder.R")
+render_topic_finder("sq", "../ratiomera-statistics/sq/intro-stats/")
+```
+
+Dëshiron të mësosh në letër ose pa internet? Për çdo temë ka [materiale PDF për shtyp dhe dokumente Word që mund t'i redaktosh](../ratiomera-statistics/sq/downloads/overview-downloads-sq.qmd).
+
+::: {.home-project-note #about}
+Ratiomera ndërtohet nga vullnetarë. Te [Rreth projektit](pages/about-ratiomera-sq.qmd) mund të lexosh për qasjen tonë dhe si zhvillohet e shqyrtohet materiali. Ratiomera Mathematics është planifikuar për të ardhmen.
+:::
+
+::: {.home-feedback}
+Nëse një shpjegim mbetet i paqartë, [na trego çfarë duhet sqaruar më tej](pages/contact-ratiomera-sq.qmd).
+:::

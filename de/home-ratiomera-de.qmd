@@ -1,0 +1,51 @@
+---
+pagetitle: "Ratiomera | Offenes Lernen in Statistik und Mathematik"
+title-prefix: ""
+description: "Ratiomera ist eine zentral aufgebaute, von Freiwilligen entwickelte Lernplattform für klare, fundierte und praxisnahe Bildung in Statistik und Mathematik."
+lang: de-CH
+toc: false
+---
+
+::: {.home-intro}
+# Statistik verstehen, Schritt für Schritt.
+
+Verstehe die Ideen hinter deinem ersten Statistikkurs mit klaren Erklärungen, durchgerechneten Beispielen und Übungen in deinem eigenen Tempo.
+
+::: {.btn-row .hero-actions}
+[Mit den Grundlagen beginnen](../ratiomera-statistics/de/intro-stats/t01_descriptive.qmd){.dl-btn}
+[Ein Thema finden](#topic-finder){.dl-btn .secondary}
+:::
+
+[Kostenlos nutzbar · Kein Konto erforderlich · Interaktive Beispiele · Freiwillig entwickelt]{.home-access-note}
+:::
+
+::: {.home-study-route}
+## Dein Weg durch jedes Thema {#how-to-study}
+
+::: {.home-study-steps}
+1. **Verstehen.** Lies die Theorie und verfolge danach das simulierte Beispiel.
+2. **Ausprobieren.** Bearbeite die markierte Startaufgabe, bevor du ihre Lösung öffnest.
+3. **Wiederholen.** Nutze die Zusammenfassung und deine eigenen Notizen. Kehre zu einer weiteren Aufgabe zurück, wenn du mehr üben möchtest.
+:::
+:::
+
+## Was möchtest du verstehen? {#topic-finder}
+
+Folge den Themen der Reihe nach oder finde den Begriff, den du für die heutige Lehrveranstaltung brauchst.
+
+```{r}
+#| echo: false
+#| results: asis
+source("../ratiomera-statistics/_shared/render-topic-finder.R")
+render_topic_finder("de", "../ratiomera-statistics/de/intro-stats/")
+```
+
+Lernst du lieber auf Papier oder ohne Internet? Für jedes Thema gibt es [druckbare PDF-Dateien und bearbeitbare Word-Dokumente](../ratiomera-statistics/de/downloads/overview-downloads-de.qmd).
+
+::: {.home-project-note #about}
+Ratiomera entsteht durch freiwillige Arbeit. Unter [Über das Projekt](pages/about-ratiomera-de.qmd) erfährst du mehr über unseren Ansatz sowie die Entwicklung und Prüfung der Materialien. Ratiomera Mathematics ist für später geplant.
+:::
+
+::: {.home-feedback}
+Wenn eine Erklärung unklar bleibt, [schreib uns, wo du nicht weiterkommst](pages/contact-ratiomera-de.qmd).
+:::

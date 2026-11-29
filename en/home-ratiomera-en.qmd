@@ -1,0 +1,50 @@
+---
+pagetitle: "Ratiomera | Open Learning for Statistics and Mathematics"
+title-prefix: ""
+description: "Ratiomera is a centralized, volunteer-built learning platform for clear, rigorous, and practical education in statistics and mathematics."
+toc: false
+---
+
+::: {.home-intro}
+# Statistics, explained step by step.
+
+Understand the ideas behind your first statistics course with clear explanations, worked examples and practice at your own pace.
+
+::: {.btn-row .hero-actions}
+[Start with the basics](../ratiomera-statistics/en/intro-stats/t01_descriptive.qmd){.dl-btn}
+[Find a topic](#topic-finder){.dl-btn .secondary}
+:::
+
+[Free to use · No account required · Interactive examples · Volunteer-built]{.home-access-note}
+:::
+
+::: {.home-study-route}
+## Your route through each topic {#how-to-study}
+
+::: {.home-study-steps}
+1. **Understand.** Read the Theory, then follow the Simulated Example.
+2. **Try.** Attempt the marked first exercise before opening its solution.
+3. **Review.** Use the Summary and your own notes. Return for another exercise when you need more practice.
+:::
+:::
+
+## What would you like to understand? {#topic-finder}
+
+Follow the topics in order, or find the idea you need for today's class.
+
+```{r}
+#| echo: false
+#| results: asis
+source("../ratiomera-statistics/_shared/render-topic-finder.R")
+render_topic_finder("en", "../ratiomera-statistics/en/intro-stats/")
+```
+
+Prefer paper or offline study? [Printable PDF and editable Word materials](../ratiomera-statistics/en/downloads/overview-downloads-en.qmd) are available for every topic.
+
+::: {.home-project-note #about}
+Ratiomera is built by volunteers. [About the project](pages/about-ratiomera-en.qmd) explains our approach and how the material is developed and reviewed. Ratiomera Mathematics is planned for later.
+:::
+
+::: {.home-feedback}
+If an explanation leaves you stuck, [tell us where you need another step](pages/contact-ratiomera-en.qmd).
+:::

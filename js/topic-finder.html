@@ -1,0 +1,54 @@
+<script>
+(() => {
+  "use strict";
+  const normalize = (value) => value.toLocaleLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").replace(/ß/g, "ss").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const questionWords = new Set([
+    "what", "is", "are", "how", "can", "do", "does", "the", "a", "an", "of", "to", "in", "for", "with", "and", "about", "explain",
+    "was", "ist", "sind", "wie", "ein", "eine", "einer", "einem", "einen", "der", "die", "das", "den", "dem", "und", "von", "zu", "zum", "zur", "fur", "mit", "bedeutet", "erklart", "erklaren", "erklare",
+    "cfare", "eshte", "jane", "si", "nje", "i", "e", "te", "dhe", "ne", "per", "me", "mund", "ta", "thote", "topic", "thema", "tema"
+  ]);
+  const initialize = () => {
+    document.querySelectorAll("[data-topic-finder]").forEach((finder) => {
+      const controls = finder.querySelector(".topic-finder-controls");
+      const input = finder.querySelector('input[type="search"]');
+      const count = finder.querySelector(".topic-finder-count");
+      const empty = finder.querySelector(".topic-finder-empty");
+      const cards = Array.from(finder.querySelectorAll("[data-topic-keywords]"));
+      const conceptRegion = finder.querySelector(".topic-concept-results");
+      const concepts = Array.from(finder.querySelectorAll("[data-concept-keywords]"));
+      if (!controls || !input || !count || !empty || !cards.length) return;
+      const indexed = cards.map((card) => [card, normalize(card.dataset.topicKeywords)]);
+      const indexedConcepts = concepts.map((entry) => [entry, normalize(entry.dataset.conceptKeywords).split(/\s+/)]);
+      const filter = () => {
+        const words = normalize(input.value).split(/\s+/).filter((word) => word && !questionWords.has(word));
+        let shown = 0;
+        let conceptsShown = 0;
+        indexed.forEach(([card, haystack]) => {
+          card.hidden = !words.every((word) => haystack.includes(word));
+          if (!card.hidden) shown += 1;
+        });
+        indexedConcepts.forEach(([entry, tokens]) => {
+          entry.hidden = words.length === 0 || !words.every((word) => tokens.some((token) => token.startsWith(word)));
+          if (!entry.hidden) conceptsShown += 1;
+        });
+        if (conceptRegion) conceptRegion.hidden = conceptsShown === 0;
+        const template = conceptsShown > 0 ? count.dataset.conceptCountTemplate : count.dataset.countTemplate;
+        count.textContent = (template || count.dataset.countTemplate)
+          .replace("{count}", String(shown)).replace("{concepts}", String(conceptsShown));
+        empty.hidden = shown !== 0 || conceptsShown !== 0;
+      };
+      controls.hidden = false;
+      input.addEventListener("input", filter);
+      input.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") { input.value = ""; filter(); }
+      });
+      filter();
+    });
+    // One shared controller owns anchor/tab/disclosure navigation.
+    // See topic-tabs.html; a second scroll handler would race it.
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize);
+  else initialize();
+})();
+</script>

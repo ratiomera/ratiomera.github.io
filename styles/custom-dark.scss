@@ -1,0 +1,28 @@
+/*-- scss:defaults --*/
+// The same typography and geometry as light mode, with readable dark defaults.
+$body-bg: #101923;
+$body-color: #d6e1eb;
+$headings-color: #e6edf3;
+$primary: #82c9ff;
+$secondary: #b5c4d2;
+$link-color: #82c9ff;
+$link-hover-color: #b9e1ff;
+$text-muted: #b5c4d2;
+$border-color: #3b5064;
+$card-bg: #172432;
+$card-border-color: #3b5064;
+$navbar-bg: #101923;
+$navbar-fg: #e6edf3;
+$sidebar-bg: #172432;
+$sidebar-fg: #d6e1eb;
+$toc-color: #b5c4d2;
+$code-color: #ffb8b0;
+$code-bg: #223446;
+$pre-bg: #172432;
+$input-bg: #172432;
+$input-color: #e6edf3;
+$input-border-color: #667f96;
+$table-color: #d6e1eb;
+$table-bg: transparent;
+$table-border-color: #3b5064;
+$web-font-path: false;

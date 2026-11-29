@@ -1,0 +1,78 @@
+---
+title: "Downloads"
+pagetitle: "Downloads | Ratiomera Statistics"
+title-prefix: ""
+description: "Das vollständige Materialpaket, einzelne Themenpakete oder einzelne PDF- und Word-Dateien zur Einführung in die Statistik herunterladen."
+lang: de-CH
+toc: false
+---
+
+::: {.downloads-start}
+Wähle das Thema, das du gerade lernst. Zu jedem Thema gibt es ein ZIP mit Zusammenfassung, Übungsblatt und vollständigen Lösungen jeweils als PDF und Word-Datei. Wenn du nur ein Dokument brauchst, öffne bei diesem Thema **Einzelne PDF- oder Word-Dateien auswählen**.
+
+::: {.btn-row .hero-actions}
+[Ein Thema auswählen](#download-topic-packages-intro-statistics-title){.dl-btn}
+[Vollständiges Kurspaket](#download-primary-package-intro-statistics-title){.dl-btn .secondary}
+:::
+:::
+
+```{r}
+#| label: download-library
+#| echo: false
+#| results: asis
+source("../../_shared/render-downloads.R")
+render_downloads(
+  "../../_shared/downloads.yml",
+  "de"
+)
+```
+
+::: {.downloads-lead}
+::: {.downloads-lead-copy}
+<span id=nach-der-lernsequenz-aufgebaut></span>
+
+## Was die Dateien enthalten {#download-file-guide}
+
+Nutze ein PDF zum Lesen oder Ausdrucken und eine Word-Datei, wenn du das Material bearbeiten oder ergänzen möchtest. Ein Themen-ZIP hält die sechs Dokumente eines Themas zusammen. Das vollständige Kurs-ZIP enthält alle acht Themen in ihrer Reihenfolge. Du kannst auch kleinere Sammlungen wählen, die nur Zusammenfassungen, Übungsblätter oder Lösungen enthalten.
+:::
+
+::: {.downloads-material-key}
+### Bei jedem Thema enthalten
+
+**Zusammenfassung**  
+Die zentralen Ideen, Formeln und Interpretationshilfen des Themas.
+
+**Übungsblatt**  
+Theoretische und begriffliche Fragen, gefolgt von Aufgaben für den Taschenrechner.
+
+**Vollständige Lösungen**  
+Dieselben Aufgabenkennungen mit schrittweise erklärten Überlegungen und Berechnungen.
+:::
+
+::: {.downloads-lead-note}
+**Platz für deine eigenen Notizen.** Jede Zusammenfassung endet mit drei klar getrennten, linierten Seiten für die Ideen, Fragen und Beispiele, die du festhalten möchtest.
+:::
+:::
+
+## Ein überschaubarer Weg zum Üben {#practice-route}
+
+Beginne in jeder Lernzielgruppe mit **V01, gekennzeichnet als Erstversuch**. Der Code `T01-A03-V01` bezeichnet beispielsweise Thema 1, Gruppe A03 und deren erste Variante. Jede Gruppe behandelt ein Lernziel. Über alle acht Themen ergeben sich damit 81 Erstversuche. Wähle die Lernziele, die zu deiner aktuellen Lehrveranstaltung passen.
+
+1. **Versuche es zuerst selbst.** Bearbeite V01, bevor du die vollständige Lösung öffnest. Erkläre deine Methodenwahl und die Bedeutung des Ergebnisses.
+2. **Prüfe deinen Lösungsweg.** Vergleiche die Schritte mit der Lösung. Falls ein Schritt unklar bleibt, kehre zur passenden Erklärung auf der Themenseite zurück.
+3. **Wähle bei Bedarf eine weitere Variante.** V02–V10 bieten Zusatzübungen in anderen konstruierten Kontexten. Ihre Nummerierung legt keine Schwierigkeitsrangfolge fest. Wähle eine ungenutzte Variante, wenn du dieselbe Idee festigen oder übertragen möchtest.
+4. **Kehre später zurück.** Bearbeite nach einer Pause oder an einem anderen Tag eine ungenutzte Variante aus dem Gedächtnis und prüfe danach erneut die Lösung.
+
+Du kannst eine hilfreiche Lerneinheit abschliessen, ohne alle Varianten zu bearbeiten. Die Zusammenfassung mit ihren drei linierten Notizseiten hilft dir, Ideen festzuhalten, zu denen du zurückkehren möchtest.
+
+::: {.callout-note title="Nutzbar während der laufenden Prüfung"}
+Die Dokumente sind öffentlich zugänglich. Die fachliche Überprüfung läuft weiter. Richte dich nach den offiziellen Konventionen und Prüfungshinweisen deiner Lehrveranstaltung. Nenne bei einer Rückmeldung an den [Statistik-Kontakt](../pages/contact-statistics-de.qmd) die Aufgabenkennung und den Schritt, der geklärt werden sollte.
+:::
+
+::: {.downloads-overview-cta}
+## Möchtest du dem begleiteten Lernweg folgen?
+
+Die Übersicht zur Einführung erklärt, weshalb die acht Themen in dieser Reihenfolge stehen und wie jedes Thema das nächste vorbereitet. Kehre dorthin zurück, wenn du den Lernzusammenhang statt einer Dateiliste suchst.
+
+[Übersicht zur Einführung öffnen](../intro-stats/overview-intro-stats-de.qmd){.downloads-overview-link}
+:::

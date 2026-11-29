@@ -1,0 +1,27 @@
+<script>
+(() => {
+  "use strict";
+  const initialize = () => {
+    const button = document.getElementById("ratiomera-theme-toggle");
+    if (!button) return;
+    const update = () => {
+      const dark = document.body.classList.contains("quarto-dark");
+      button.setAttribute("aria-pressed", String(dark));
+      button.title = dark ? button.dataset.labelLight : button.dataset.labelDark;
+      document.documentElement.style.colorScheme = dark ? "dark" : "light";
+      document.querySelectorAll("#quarto-header nav, #quarto-sidebar").forEach(node => {
+        node.setAttribute("data-bs-theme", dark ? "dark" : "light");
+      });
+      window.dispatchEvent(new CustomEvent("ratiomera:themechange", { detail: { dark } }));
+    };
+    button.addEventListener("click", () => {
+      if (typeof window.quartoToggleColorScheme === "function") window.quartoToggleColorScheme();
+      update();
+    });
+    new MutationObserver(update).observe(document.body, { attributes: true, attributeFilter: ["class"] });
+    update();
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize, { once: true });
+  else initialize();
+})();
+</script>

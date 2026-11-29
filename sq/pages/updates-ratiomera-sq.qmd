@@ -1,0 +1,12 @@
+---
+title: "Të rejat"
+pagetitle: "Të rejat | Ratiomera"
+title-prefix: ""
+description: "Ndryshimet kryesore në materialet mësimore dhe në platformën Ratiomera."
+lang: sq
+toc: false
+---
+
+**29 nëntor 2026.** Komentet e para dhe bisedat me kolegë na ndihmuan ta bëjmë më të lehtë orientimin në kursin e statistikës. Tani mund të kërkosh një term si «mesatarja», të kalosh te shpjegimi dhe të provosh sa ke kuptuar me një pyetje të shkurtër. Kur ndërron gjuhën, mbetesh në të njëjtën faqe. Pamjen e errët mund ta përdorësh në të gjithë platformën. Rishikuam edhe përmbledhjet për shkarkim dhe përmirësuam paraqitjen e figurave, tabelave dhe formulave në ekrane të vogla.
+
+**1 shtator 2026.** Ratiomera u bë e qasshme në internet, duke ofruar materiale mësimore falas të statistikës në anglisht, gjermanisht dhe shqip. Që në hapje, platforma ishte e pavarur, e ndërtuar nga vullnetarë dhe përfshinte shpjegime, shembuj, ushtrime, zgjidhje dhe përmbledhje që mund t'i shkarkosh, pa kërkuar llogari, abonim ose pagesë për qasje.

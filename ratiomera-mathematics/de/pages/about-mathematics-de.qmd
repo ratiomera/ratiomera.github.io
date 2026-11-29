@@ -1,0 +1,14 @@
+---
+title: "Über Ratiomera"
+pagetitle: "Über Ratiomera | Ratiomera"
+title-prefix: ""
+description: "Die künftigen Mathematikpläne werden auf der Projektseite Über Ratiomera erläutert."
+lang: de-CH
+toc: false
+include-in-header:
+  text: |
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url=../../../de/pages/about-ratiomera-de.html#mathematics">
+---
+
+Informationen zur künftigen Mathematikbildung sind Teil von [Über Ratiomera](../../../de/pages/about-ratiomera-de.qmd#mathematics).

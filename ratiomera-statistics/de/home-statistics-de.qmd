@@ -1,0 +1,55 @@
+---
+pagetitle: "Ratiomera Statistics | Statistik auf Hochschulniveau für Geistes- und Sozialwissenschaften"
+title-prefix: ""
+description: "Statistik auf Hochschulniveau für Geistes- und Sozialwissenschaften mit konzeptuellen Erklärungen, ausgearbeiteten Beispielen, Übungen und vollständigen Lösungen."
+lang: de-CH
+toc: false
+sidebar: statistics-home-de-sidebar
+breadcrumbs: false
+---
+
+::: {.section-intro .branch-hero .branch-hero-statistics .fade-in}
+# Ratiomera Statistics
+
+Statistik auf Hochschulniveau für Geistes- und Sozialwissenschaften, von den Grundlagen aus erklärt und mit realistischen Forschungsfragen verbunden.
+
+::: {.btn-row .hero-actions}
+[Von Anfang an lernen](intro-stats/t01_descriptive.qmd){.dl-btn}
+[Ein Thema finden](intro-stats/overview-intro-stats-de.qmd#topic-finder){.dl-btn .secondary}
+:::
+:::
+
+::: {.landing-prose}
+## Überblick {#overview}
+
+Ratiomera Statistics bietet Statistikbildung auf Hochschulniveau für die Geistes- und Sozialwissenschaften. Das Angebot richtet sich an Studierende und Fachpersonen aus Bereichen wie Psychologie, Bildungswissenschaften, Soziologie, Politikwissenschaft, Public Health und verwandten Disziplinen.
+
+Der Lehrplan stützt sich auf die akademische, wissenschaftliche, didaktische und berufliche Erfahrung unserer Mitglieder, auf einen umfassenden Austausch mit Studierenden der Geistes- und Sozialwissenschaften an Universitäten und Fachhochschulen in der ganzen Schweiz sowie auf Gespräche mit Dozierenden, Professorinnen und Professoren, Forschenden und Fachpersonen aus der Praxis.
+
+Ratiomera Statistics entwickelt den gemeinsamen Nenner, dem wir in diesen unterschiedlichen Lernumgebungen begegnet sind: wiederkehrende Kernideen, die Studierende verstehen sollen, Fragen, die immer wieder Schwierigkeiten bereiten, sowie Erklärungen und Anwendungen, durch die sich diese Ideen verbinden. Daraus entsteht eine zusammenhängende Lernsequenz. Die offiziellen Lehrpläne und Prüfungshinweise der einzelnen Institutionen bleiben uneingeschränkt massgebend.
+
+Für jedes behandelte Thema soll Ratiomera Statistics konzeptuelle Theorie, intuitive Erklärungen, prägnante Zusammenfassungen, ausgearbeitete Beispiele, Übungen und vollständige Lösungen bereitstellen, die den Gedankengang erklären.
+:::
+
+---
+
+::: {.landing-prose}
+## Wo beginnen? {#where-to-begin}
+
+Die Einführung in die Statistik ist der Ausgangspunkt des aktuellen Lehrplans von Ratiomera Statistics. Sie deckt die grundlegende Abfolge statistischer Ideen ab, die in der sozialwissenschaftlichen Forschung häufig verwendet werden. Sie beginnt mit der deskriptiven Statistik und führt über Wahrscheinlichkeit und statistische Inferenz zu Korrelation, Regression und Varianzanalyse.
+
+Die Themen sind für eine Bearbeitung in dieser Reihenfolge konzipiert, da spätere Inhalte auf zuvor eingeführten Konzepten aufbauen.
+:::
+
+::: {.btn-row}
+[Einführung in die Statistik öffnen](intro-stats/overview-intro-stats-de.qmd){.dl-btn}
+[Downloads durchsuchen](downloads/overview-downloads-de.qmd){.dl-btn .secondary}
+:::
+
+---
+
+## Lernmaterialien {#platform-status}
+
+Alle acht Themen und ihre Downloads stehen dir zum Lernen neben deinem Kurs zur Verfügung. Die Inhalte und die Sprache werden weiterhin geprüft, und Korrekturhinweise sind willkommen. Die offiziellen Kursunterlagen und Prüfungshinweise bleiben massgebend.
+
+Unter [Quellen und Korrekturen](intro-stats/overview-intro-stats-de.qmd#material-status) erfährst du mehr über die Grundlagen der Materialien und wie du einen Fehler oder einen unklaren Schritt melden kannst.

@@ -1,0 +1,100 @@
+---
+title: "Hyrje në Statistikë"
+subtitle: "Themelet e të menduarit statistikor për shkencat humane dhe shoqërore"
+pagetitle: "Hyrje në Statistikë | Ratiomera Statistics"
+title-prefix: ""
+description: "Një hyrje e udhëhequr në statistikën përshkruese, probabilitetin, inferencën, korrelacionin, regresionin dhe analizën e variancës për shkencat humane dhe shoqërore."
+lang: sq
+toc: false
+---
+
+::: {.btn-row .hero-actions}
+[Mëso nga fillimi](t01_descriptive.qmd){.dl-btn}
+[Gjej një temë](#topic-finder){.dl-btn .secondary}
+[Fjalorthi](glossary-sq.qmd){.dl-btn .secondary}
+:::
+
+Mund ta përdorësh materialin ndërkohë që vazhdon shqyrtimi i përmbajtjes dhe i gjuhës. Çdo temë nis me një rrugë të shkurtër mësimore dhe një ushtrim të rekomanduar për fillim. Zgjidh çfarë të studiosh duke u mbështetur te kërkesat zyrtare të kursit tënd.
+
+::: {.section-intro .fade-in}
+Imagjino se një studim raporton se një terapi duket se i zvogëlon simptomat e ankthit më shumë se një tjetër. Çfarë do të thotë «më shumë»? A ishte dallimi mjaft i madh për të pasur rëndësi praktike, a u përmirësua shumica e pjesëmarrësve apo vetëm disa dhe a mund të ishte shfaqur modeli nga luhatjet e zakonshme të rastësisë? Të njëjtat pyetje lindin kur një lajm krahason përqindje nga anketat, një aplikacion përmbledh gjumin tënd ose një hulumtues pyet nëse mbështetja shoqërore dhe mirëqenia lidhen me njëra-tjetrën.
+
+Statistika na jep një mënyrë të disiplinuar për të kaluar nga vëzhgimet te përgjigjet pa bërë sikur pasiguria është zhdukur. Kjo hyrje nis me gjuhën e ndryshoreve, shpërndarjeve dhe përshkrimit të kujdesshëm. Pastaj ndërton rrugën drejt probabilitetit, inferencës, lidhjeve, parashikimit, kontrollit statistikor dhe krahasimit të grupeve. Çdo temë shton një lloj të ri pyetjeje, duke mbajtur në qendër të njëjtën përgjegjësi: kupto çfarë mund të mbështesin të dhënat dhe thuaj po aq qartë çfarë nuk mund të mbështesin.
+:::
+
+## Gjej konceptin që të duhet {#topic-finder}
+
+Në kalimin e parë nëpër kurs, ndiq rendin e numëruar. Nëse të pengon një koncept i caktuar, kërkoje ose zgjidh pyetjen përkatëse më poshtë. Shënimi për njohuritë paraprake të tregon ku mund të kthehesh për një bazë që të mungon.
+
+```{r}
+#| echo: false
+#| results: asis
+source("../../_shared/render-topic-finder.R")
+render_topic_finder("sq")
+```
+
+## Pse kanë rëndësi këto ide
+
+Jetojmë në një kohë kur pohimet e mbështetura në të dhëna na arrijnë shumë përpara se shumica prej nesh të ketë mësuar si t'i shqyrtojë. Lajmet përmbledhin sondazhe dhe ndryshime ekonomike, panelet publike përcjellin tregues shoqërorë e shëndetësorë, platformat digjitale rekomandojnë çfarë mund të shikojmë ose lexojmë dhe hulumtuesit përdorin kampione për të nxjerrë përfundime për grupe shumë më të mëdha. Në të gjitha këto raste, numrat mund të tingëllojnë bindës edhe kur mënyra e mbledhjes ose e paraqitjes së tyre lë pyetje të rëndësishme pa përgjigje. Të mësosh statistikë të jep një mënyrë për ta ngadalësuar këtë proces dhe për të parë përtej pohimit të gatshëm.
+
+Pikërisht këtu statistika bëhet vërtet interesante. Ajo u jep formë pyetjeve që kureshtja jote tashmë i shtron: Si e dimë? Krahasuar me çfarë? Sa dallojnë njerëzit? A mund të lindte i njëjti model nga rastësia? Çfarë tjetër mund ta shpjegojë? Kur mund t'i hulumtosh këto pyetje, një tabelë ose figurë të hap një rrugë për ta kuptuar më mirë sjelljen njerëzore, kushtet shoqërore, përvojat arsimore, vendimet publike dhe evidencën që ndikon në jetën e përditshme. Ky kuptim i qëllimit mund ta ushqejë motivimin e brendshëm për t'i mësuar metodat që vijojnë.
+
+Megjithatë, një numër nuk interpretohet vetvetiu. Nëse grupi i një terapie ka mesatarisht pikëzim më të ulët të ankthit, duhet ende të dish si u mat ankthi, sa ndryshuan pikëzimet brenda secilit grup, si u përzgjodhën pjesëmarrësit dhe sa i pasigurt është dallimi i vlerësuar. Nëse dy ndryshore lëvizin së bashku, duhet ende të pyesësh nëse njëra e shkakton tjetrën, nëse një ndryshore e tretë ndihmon në shpjegimin e modelit ose nëse lidhja ndryshon përgjatë vargut të të dhënave. Statistika i kthen këto shqetësime në pyetje që mund të shqyrtohen me kujdes.
+
+Ky zakon ka rëndësi shumë përtej hulumtimit. Përqindjet formësojnë tituj lajmesh, mesataret hyjnë në diskutime për politikat, vlerësimet e rrezikut ndikojnë në vendime personale dhe grafikët mund ta bëjnë evidencën e dobët të duket bindëse. Njohuria statistikore të ndihmon të ndalesh në çastin e duhur. Çfarë u mat saktësisht? Cilët persona ose raste u vëzhguan? Çfarë ndryshon brenda të dhënave? Çfarë mund të prodhonte vetëm rastësia? Cilat shpjegime mbeten të mundshme? Këto pyetje krijojnë bazën për besim të arsyetuar, sepse të ndihmojnë të vlerësosh sa siguri e ka merituar një pohim.
+
+Rëndësinë më të gjerë të këtij zakoni e përmbledh një **thënie që shpesh lidhet me H. G. Wells**:
+
+::: {.course-guiding-quote}
+> **«Të menduarit statistikor një ditë do të jetë po aq i nevojshëm për pjesëmarrje të përgjegjshme qytetare sa aftësia për të lexuar dhe shkruar.»**
+:::
+
+Origjina dhe formulimi i saktë i kësaj thënieje të përsëritur shpesh janë të diskutueshme. E paraqesim si ide udhëzuese, duke e lënë të hapur atribuimin historik. Llogaritjet janë një pjesë e të mësuarit të statistikës. Praktika më e gjerë përfshin leximin e evidencës, dallimin e pasigurisë dhe kundërshtimin e përfundimeve që evidenca nuk mund t'i mbajë.
+
+Përgjatë tetë temave do të mësosh t'i përshkruash të dhënat me përgjegjësi, të arsyetosh me probabilitet, ta dallosh vlerësimin nga testimi i hipotezave, t'i shqyrtosh lidhjet ndërmjet ndryshoreve, të krahasosh grupe dhe t'i komunikosh rezultatet me gjuhë të qartë. Së bashku, këto tema ndërtojnë një mënyrë të lidhur mendimi. Përshkrimi i kujdesshëm të përgatit të arsyetosh për pasigurinë, ndërsa ai arsyetim të përgatit t'i shqyrtosh lidhjet, parashikimet dhe dallimet ndërmjet grupeve pa i humbur nga vëmendja supozimet ose kontekstin. Formulat kanë rëndësi sepse e bëjnë këtë arsyetim të saktë. Vlera e tyre më e thellë qëndron te mundësia për të shtruar pyetje më të mira, për ta vlerësuar evidencën më drejt dhe për ta shpjeguar atë që ke mësuar me sigurinë e duhur.
+
+---
+
+## Si synon Ratiomera ta mbështesë të nxënit tënd
+
+Ratiomera është krijuar për t'i **shoqëruar ligjëratat, mësimin në klasë, leximet e caktuara dhe shënimet e tua**. Mësimdhënësi ose ligjëruesi yt dhe materialet zyrtare mbeten pikat kryesore të referimit për kursin që ndjek. Kur një shpjegim në atë kontekst nuk të është bërë plotësisht i qartë, përdore skedën **Teoria** për t'iu afruar së njëjtës ide nga një rrugë tjetër. Pastaj përdore **Shembullin e simuluar** për ta parë idenë në punë nga pyetja e parë deri te interpretimi përfundimtar. Mund ta ndjekësh tërë temën me radhë ose të kthehesh drejtpërdrejt te pika ku kuptimi u bë i pasigurt.
+
+**Ushtrimet dhe zgjidhjet** kanë të njëjtin rol mbështetës. Ato përfshijnë mënyra të zakonshme dhe të mundshme për të pyetur rreth një ideje, së bashku me detyra të zgjedhura për ta thelluar kuptimin konceptual dhe aftësinë për të llogaritur. Ato nuk mund t'i parashikojnë pyetjet që do të paraqiten në një provim të caktuar, prandaj udhëzimet e ligjëruesit dhe informacioni zyrtar për vlerësimin e kursit tënd mbeten vendimtarë. Ratiomera të ndihmon ta kuptosh materialin aq mirë sa ta dallosh një pyetje dhe të arsyetosh rrugën drejt përgjigjes edhe kur formulimi është i panjohur.
+
+Çdo faqe e zhvillojmë me kujdes dhe synojmë saktësinë më të lartë që mund të arrijmë. Megjithatë, gabime mund të mbeten. Nëse një përkufizim, mënyrë shënimi, metodë ose udhëzim në Ratiomera nuk përputhet me shpjegimin e mësimdhënësit tënd apo me materialin zyrtar të kursit, mbështetu te materiali zyrtar dhe kërko sqarim nga mësimdhënësi ose ligjëruesi. Të lutemi na njofto edhe ne për mospërputhjen, që ta shqyrtojmë dhe ta përmirësojmë faqen.
+
+Për përvojën e plotë, përdore këtë renditje mësimore në një shfletues të përditësuar. Versioni në shfletues i mban së bashku rendin e temave, shembujt e simuluar ndërveprues, tabelat që përshtaten me ekranin, referencat ndërmjet pjesëve dhe navigimin gjuhësor. Skedarët PDF dhe Word shërbejnë si plotësim për shtypje, shënime, ushtrime pa lidhje interneti dhe përsëritje. Si dokumente statike, ato lënë jashtë disa lidhje dhe shpjegime ndërvepruese të faqes së internetit.
+
+---
+
+## Struktura e çdo faqeje të temës
+
+Çdo temë përdor të njëjtat katër skeda në të njëjtën renditje. Brenda **Teorisë**, fillo me rrugën e shkurtër mësimore: njohuritë paraprake, tri synime fillestare, një shembull të zgjidhur dhe një vetëkontroll. Kalo mes shpjegimit, shembullit dhe ushtrimit sipas nevojës. Pjesëve më të thelluara mund t'u kthehesh ndërsa fiton siguri.
+
+**Teoria** nis me pyetjen së cilës ndihmon t'i përgjigjet një metodë. E zhvillon idenë nga gjuha e përditshme te terminologjia statistikore, shpjegon çdo simbol kur nevojitet një formulë dhe e lidh secilën pjesë të re me atë që erdhi më parë.
+
+**Shembulli i simuluar** trajton një situatë realiste nga shkencat shoqërore duke përdorur të dhëna mësimore të krijuara me kompjuter. Nuk përfshin matje nga pjesëmarrës realë. Një simulim është një procedurë e planifikuar kompjuterike që krijon vlera sipas rregullave të përcaktuara, në mënyrë që analiza të shqyrtohet pa rrezik dhe të përsëritet saktësisht. Çdo shembull shpjegon fillimisht pse situata është e dobishme, pastaj të udhëheq me pyetje nëpër çdo vendim, llogaritje, tabelë dhe figurë. Në fund i kthehet Teorisë dhe tregon saktësisht cilat ide u vunë në punë, çfarë do të thotë rezultati artificial dhe ku qëndrojnë kufijtë e këtij interpretimi.
+
+Skeda **Ushtrime dhe zgjidhje** të lejon ta provosh drejtpërdrejt në shfletues ushtrimin e parë **V01** të secilit objektiv mësimor. Zgjidh një objektiv nga lista, provoje ushtrimin dhe pastaj hape zgjidhjen e plotë për ta krahasuar arsyetimin tënd. Fleta e plotë e ushtrimeve dhe Zgjidhjet e plota mund t'i hapësh edhe si PDF për shtypje dhe dokumente Word që mund t'i redaktosh. Përdori **V02–V10** për ta përforcuar një ide të pasigurt, për të provuar një kontekst tjetër ose për t'iu kthyer pas një pushimi. Kur mund ta llogaritësh dhe ta shpjegosh me siguri ushtrimin e parë, kalo te objektivi tjetër. E gjithë përmbledhja e ushtrimeve mbetet e disponueshme për ushtrim shtesë.
+
+**Përmbledhja** mbledh idetë qendrore, formulat, shpjegimet pamore, tabelat dhe udhëzimet e interpretimit. Versioni PDF është i përshtatshëm për lexim ose shtypje, ndërsa versioni Word mund të redaktohet që t'i shtosh shënimet e tua. Përdore pasi ta kesh studiuar të gjithë temën, kur përgatitesh për provim ose kur i rikthehesh temës pas një pushimi.
+
+---
+
+## Rendi i rekomanduar
+
+Në kalimin e parë, ndiq temat sipas renditjes. Rendi ndjek një zhvillim të qëllimshëm, ku secila temë i përgjigjet një pyetjeje që mund të shtrohet siç duhet pasi të jenë vendosur idetë paraprake.
+
+Lista e numëruar e temave më sipër është edhe renditja e kursit. Fillo me përshkrimin, pastaj me probabilitetin dhe inferencën. Lidhjet dhe regresioni i thjeshtë të përgatitin për përshtatjen statistikore dhe disa parashikues. ANOVA i bashkon këto ide për krahasimin e mesatareve të grupeve. Përdor lidhjet e njohurive paraprake të secilës temë kur një ide e mëparshme kërkon rishikim.
+
+::: {.course-start}
+::: {.course-start-copy}
+[Hapi yt i parë]{.course-start-eyebrow}
+
+Fillo me Temën 1 para se t'i ndjekësh temat e tjera me radhë. Statistika përshkruese të jep fjalorin e nevojshëm dhe shprehitë e leximit të kujdesshëm mbi të cilat mbështeten të gjitha temat e mëvonshme.
+:::
+
+[Fillo me statistikën përshkruese](t01_descriptive.qmd){.course-start-link}
+:::
+
+{{< include ../../_shared/topic-guides/sq/review.md >}}

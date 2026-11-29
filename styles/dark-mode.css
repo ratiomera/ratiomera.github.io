@@ -1,0 +1,361 @@
+/* One appearance control in the shared header, including the closed menu. */
+.navbar .ratiomera-theme-toggle {
+  order: 4;
+  display: inline-flex;
+  flex: 0 0 44px;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  margin: 0;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-link);
+  cursor: pointer;
+}
+.ratiomera-theme-toggle svg {
+  width: 22px;
+  height: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.ratiomera-theme-toggle:hover { background: var(--color-surface-muted); }
+.ratiomera-theme-toggle .theme-icon-sun { display: none; }
+.quarto-dark .ratiomera-theme-toggle .theme-icon-moon { display: none; }
+.quarto-dark .ratiomera-theme-toggle .theme-icon-sun { display: block; }
+.navbar .navbar-toggler { order: 5; min-height: 44px; }
+.navbar .navbar-brand-logo { padding: 2px; border-radius: 4px; }
+@media (max-width: 1199.98px) {
+  .navbar .ratiomera-theme-toggle { order: 3; }
+  .navbar .navbar-toggler { order: 4; }
+  .navbar #navbarCollapse { order: 6; }
+}
+@media (max-width: 420px) {
+  /* Keep actual 44px controls, not squeezed icons or a hidden language menu. */
+  .navbar .header-language-selector {
+    order: 5;
+    flex-basis: 100%;
+    justify-content: center;
+    border-top: 1px solid var(--color-border);
+    padding-top: 0.15rem;
+  }
+  .navbar .header-language-selector .language-option { min-width: 44px; }
+}
+
+body.quarto-dark {
+  color-scheme: dark;
+  --color-canvas: #101923;
+  --color-surface: #172432;
+  --color-surface-soft: #1c2d3e;
+  --color-surface-muted: #263c50;
+  --color-ink: #e6edf3;
+  --color-text: #d6e1eb;
+  --color-muted: #b5c4d2;
+  --color-border: #3b5064;
+  --color-border-strong: #66819a;
+  --color-link: #82c9ff;
+  --color-link-hover: #b9e1ff;
+  --color-focus: #ffcb91;
+  --ratiomera-navy: #b5dbfa;
+  --ratiomera-navy-dark: #cce8ff;
+  --statistics-blue: #82c9ff;
+  --statistics-blue-dark: #9ed6ff;
+  --mathematics-copper: #ffbd85;
+  --mathematics-copper-dark: #ffcc9e;
+  --chart-blue: #82c9ff;
+  --chart-rust: #ffaca1;
+  --chart-copper: #ffbd85;
+  --chart-green: #91d9ae;
+  --chart-violet: #d0b3f2;
+  --chart-teal: #82d8cd;
+  --chart-slate: #b5c4d2;
+  --status-not-started-bg: #283a4a;
+  --status-not-started-fg: #d1deea;
+  --status-planned-bg: #392c4c;
+  --status-planned-fg: #e0c4ff;
+  --status-draft-bg: #453719;
+  --status-draft-fg: #ffe09c;
+  --status-in-progress-bg: #453021;
+  --status-in-progress-fg: #ffcca4;
+  --status-review-bg: #183d48;
+  --status-review-fg: #a4e4ef;
+  --status-published-bg: #203e31;
+  --status-published-fg: #a5e3bd;
+  --status-updating-bg: #233c57;
+  --status-updating-fg: #b2d9ff;
+  --shadow-subtle: 0 2px 10px rgba(0, 0, 0, 0.15);
+  --shadow-elevated: 0 8px 26px rgba(0, 0, 0, 0.25);
+  /* Rebind inherited compatibility aliases on the same element as the dark
+     tokens; aliases computed at :root would otherwise keep light values. */
+  --ratiomera-heading: var(--color-ink);
+  --ratiomera-text: var(--color-text);
+  --ratiomera-muted: var(--color-muted);
+  --ratiomera-border: var(--color-border);
+  --ratiomera-surface: var(--color-surface);
+  --ratiomera-surface-soft: var(--color-surface-soft);
+  --ratiomera-surface-muted: var(--color-surface-soft);
+  --ratiomera-focus: var(--color-focus);
+  --ratiomera-card-shadow: var(--shadow-subtle);
+  --mathematics-orange: var(--mathematics-copper);
+  --mathematics-orange-dark: var(--mathematics-copper-dark);
+}
+
+/* Existing custom components use these tokens. Explicit legacy colors below
+   are scoped to dark mode, so the approved light design remains unchanged. */
+.quarto-dark p,
+.quarto-dark .lead,
+.quarto-dark blockquote { color: var(--color-text); }
+.quarto-dark strong { color: inherit; }
+.quarto-dark :is(h1, h2, h3, h4, h5, h6),
+.quarto-dark .quarto-title-meta-heading,
+.quarto-dark .module-title,
+.quarto-dark .topic-card h4,
+.quarto-dark .platform-card h4 { color: var(--color-ink); }
+.quarto-dark :is(.home-intro > p, .section-intro > p, .lesson-review,
+  .module-desc, .platform-card p, .cs-placeholder p, .cs-placeholder strong) {
+  color: var(--color-text);
+}
+.quarto-dark :is(.topic-finder-hint, .topic-finder-count,
+  .topic-finder-prerequisite, .topic-finder-number, .home-access-note,
+  .home-project-note, .practice-task-id, .glossary-equivalents,
+  .nav-footer, .nav-footer a, .quarto-title-meta-contents) { color: var(--color-muted); }
+.quarto-dark #quarto-header .navbar { background: var(--color-canvas) !important; }
+.quarto-dark .navbar .nav-link { color: var(--color-text) !important; }
+.quarto-dark #quarto-header .navbar-toggler-icon {
+  background-image: linear-gradient(#e6edf3, #e6edf3), linear-gradient(#e6edf3, #e6edf3), linear-gradient(#e6edf3, #e6edf3);
+  background-size: 22px 2px;
+  background-position: center calc(50% - 7px), center, center calc(50% + 7px);
+  background-repeat: no-repeat;
+}
+.quarto-dark .navbar .nav-link:is(:hover, .active) { color: var(--color-link) !important; }
+.quarto-dark .navbar .dropdown-item { color: var(--color-text); }
+.quarto-dark .navbar .dropdown-item:hover { background: var(--color-surface-muted); }
+.quarto-dark .tippy-box[data-theme] {
+  background: var(--color-surface);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+.quarto-dark .navbar-brand-logo {
+  padding: 2px;
+  border-radius: 4px;
+  background: #e6edf3;
+}
+.quarto-dark .sidebar,
+.quarto-dark .sidebar-navigation,
+.quarto-dark .quarto-secondary-nav,
+.quarto-dark #quarto-sidebar-glass { background-color: var(--color-canvas); }
+.quarto-dark #quarto-sidebar.sidebar { background-color: var(--color-surface) !important; }
+.quarto-dark .quarto-secondary-nav .quarto-btn-toggle,
+.quarto-dark .quarto-secondary-nav .quarto-btn-toggle :is(i, span, svg) { color: var(--color-ink) !important; }
+.quarto-dark .quarto-secondary-nav :is(.breadcrumb, .breadcrumb-item, .quarto-page-breadcrumbs, .breadcrumb-item > span) { color: var(--color-text); }
+.quarto-dark .sidebar-navigation .sidebar-item-container a,
+.quarto-dark .quarto-secondary-nav a { color: var(--color-text) !important; }
+.quarto-dark .sidebar-navigation .sidebar-item-container a.active,
+.quarto-dark .sidebar-navigation .sidebar-item-container a:hover { color: var(--color-link) !important; }
+.quarto-dark #TOC a { color: var(--color-muted); }
+.quarto-dark #TOC a.active { color: var(--color-link); border-left-color: var(--color-link); }
+.quarto-dark #quarto-margin-sidebar #TOC a { color: var(--color-muted) !important; }
+.quarto-dark #quarto-margin-sidebar #TOC #toc-title { color: var(--color-text) !important; }
+.quarto-dark #quarto-margin-sidebar #TOC a:is(.active, :hover) {
+  color: var(--color-link) !important;
+  border-left-color: var(--color-link);
+}
+.quarto-dark .header-language-selector .language-option,
+.quarto-dark .topic-finder-card h3 a,
+.quarto-dark .practice-route summary,
+.quarto-dark .concept-check summary,
+.quarto-dark .learning-check > summary,
+.quarto-dark .learning-guide details > summary,
+.quarto-dark .lesson-review details > summary,
+.quarto-dark .project-background > summary { color: var(--color-link); }
+.quarto-dark .header-language-selector .active { box-shadow: inset 0 -2px var(--color-link); }
+.quarto-dark .header-language-selector a:hover { background: var(--color-surface-muted); }
+.quarto-dark :is(.header-language-selector, .home-intro, .home-project-note,
+  .lesson-review, .practice-task-frame, .project-background, .topic-finder-card,
+  .learning-check, .learning-guide, .basic-example, .concept-check, .practice-answer,
+  .download-material-option) { border-color: var(--color-border); }
+.quarto-dark :is(.learning-guide, .basic-example, .concept-check,
+  .practice-objectives, .practice-answer, .topic-finder-empty, .horizontal-scroll-hint,
+  .download-empty, .module-item-planned, .course-start) { background: var(--color-surface-soft); }
+.quarto-dark .course-start { border-color: var(--color-border); border-left-color: var(--statistics-blue); }
+.quarto-dark .course-start-copy > p:last-child { color: var(--color-text); }
+.quarto-dark .panel-tabset dl dt { color: var(--color-link); }
+.quarto-dark .panel-tabset dl dd { color: var(--color-text); }
+.quarto-dark .panel-tabset mjx-container[display="true"] {
+  background: var(--color-surface-soft);
+  border-color: var(--color-border);
+}
+.quarto-dark :is(.topic-finder-card, .learning-check) { background: var(--color-surface); }
+.quarto-dark :is(.cs-placeholder, .cs-card, .platform-card, .topic-card) {
+  background: var(--color-surface);
+  border-color: var(--color-border);
+}
+.quarto-dark :is(.module-label, .platform-label) { color: var(--color-link); }
+.quarto-dark .branch-card-logo {
+  background: #e6edf3 !important;
+  padding: 2px !important;
+  border-radius: 4px !important;
+}
+.quarto-dark .topic-finder-controls input,
+.quarto-dark .dataTables_wrapper :is(input, select) {
+  border-color: var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+.quarto-dark input::placeholder { color: var(--color-muted); opacity: 1; }
+.quarto-dark .panel-tabset > .nav-tabs { background: var(--color-canvas); }
+.quarto-dark .panel-tabset > .nav-tabs .nav-link {
+  border-color: var(--color-border-strong) !important;
+  color: var(--color-muted);
+}
+.quarto-dark .panel-tabset > .nav-tabs .nav-link.active {
+  border-color: var(--color-link) !important;
+  background: var(--color-surface-muted) !important;
+  color: var(--color-ink) !important;
+}
+.quarto-dark :where(input, select, textarea):focus-visible { outline-color: var(--color-focus); }
+
+/* Filled actions need a different background role from blue text links. */
+.quarto-dark .dl-btn:not(.secondary),
+.quarto-dark .course-start-link {
+  background: #24577a;
+  border-color: #82c9ff;
+  color: #ffffff !important;
+}
+.quarto-dark .dl-btn:not(.secondary):hover,
+.quarto-dark .course-start-link:hover { background: #306b95; }
+.quarto-dark .dl-btn.mathematics:not(.secondary) { background: #91491b; border-color: #ffbd85; }
+.quarto-dark .dl-btn.secondary { border-color: var(--color-link); }
+.quarto-dark .dl-btn.secondary.mathematics { border-color: var(--mathematics-copper); }
+
+/* Semantic tables and interactive raw-data tables share the dark surface. */
+.quarto-dark :is(.table, .dataTable, .roadmap-table, .download-table, .dl-table) {
+  --bs-table-color: var(--color-text);
+  --bs-table-bg: transparent;
+  --bs-table-border-color: var(--color-border);
+  --bs-table-striped-color: var(--color-text);
+  --bs-table-striped-bg: rgba(130, 201, 255, 0.045);
+  --bs-table-hover-color: var(--color-text);
+  --bs-table-hover-bg: var(--color-surface-muted);
+  --bs-table-active-color: var(--color-text);
+  --bs-table-active-bg: var(--color-surface-muted);
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+.quarto-dark :is(.table, .roadmap-table, .download-table, .dataTable, .dl-table) :is(th, td) {
+  color: var(--color-text);
+  border-color: var(--color-border) !important;
+}
+.quarto-dark .panel-tabset table:not(.dataTable) :is(th, td),
+.quarto-dark .dataTables_wrapper table.dataTable :is(th, td) { color: var(--color-text); }
+.quarto-dark .dl-table tbody td:first-child { color: var(--color-ink); }
+.quarto-dark :is(.table, .roadmap-table, .download-table, .dataTable, .dl-table) thead th,
+.quarto-dark .download-course-table tbody th {
+  background-color: var(--color-surface-soft) !important;
+  color: var(--color-ink);
+}
+.quarto-dark .download-course-table tbody tr { background: var(--color-surface); }
+.quarto-dark table.dataTable tbody tr,
+.quarto-dark table.dataTable tbody td,
+.quarto-dark table.dataTable tbody th { background-color: var(--color-surface); }
+.quarto-dark table.dataTable.stripe tbody tr.odd > *,
+.quarto-dark table.dataTable.display tbody tr.odd > * { background-color: var(--color-surface-soft); }
+.quarto-dark table.dataTable.hover tbody tr:hover > *,
+.quarto-dark table.dataTable.display tbody tr:hover > * {
+  background-color: var(--color-surface-muted);
+  color: var(--color-text);
+}
+/* DataTables paints sorting/selection layers using inset shadows. Give those
+   layers dark-theme colors without removing the meaning of a selected row. */
+.quarto-dark table.dataTable {
+  --dt-row-hover: 130, 201, 255;
+  --dt-column-ordering: 130, 201, 255;
+  --dt-row-selected: 36, 87, 122;
+  --dt-row-selected-text: 255, 255, 255;
+  --dt-row-selected-link: 185, 225, 255;
+}
+.quarto-dark table.dataTable tbody tr.selected > * { color: #ffffff !important; }
+.quarto-dark table.dataTable tbody tr.selected a { color: #b9e1ff !important; }
+.quarto-dark .dataTables_wrapper :is(.dataTables_info, .dataTables_length, .dataTables_filter,
+  .dataTables_processing, .dataTables_paginate) { color: var(--color-text); }
+.quarto-dark .dataTables_wrapper .dataTables_paginate .paginate_button {
+  color: var(--color-text) !important;
+  border-color: var(--color-border);
+}
+.quarto-dark .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+.quarto-dark .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+  background: var(--color-surface-muted) !important;
+  border-color: var(--color-border-strong) !important;
+  color: var(--color-ink) !important;
+}
+.quarto-dark .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+  color: var(--color-muted) !important;
+}
+.quarto-dark .team-tag,
+.quarto-dark .branch-tag { background: var(--color-surface-muted); border-color: var(--color-border); color: var(--color-ink); }
+.quarto-dark :is(.topic-figure-scroll, .table-scroll-region, .dataTables_wrapper) {
+  scrollbar-color: #82a1bc #1c2d3e;
+}
+.quarto-dark :is(.topic-figure-scroll, .table-scroll-region, .dataTables_wrapper)::-webkit-scrollbar-track { background: #1c2d3e; }
+.quarto-dark :is(.topic-figure-scroll, .table-scroll-region, .dataTables_wrapper)::-webkit-scrollbar-thumb {
+  border-color: #1c2d3e;
+  background: #82a1bc;
+}
+/* Preserve original static teaching graphics as light print canvases. */
+.quarto-dark figure img,
+.quarto-dark .cell-output-display > img { background: #ffffff; border-radius: var(--radius-sm); }
+.quarto-dark mjx-container { color: inherit; }
+.quarto-dark .plotly .modebar { background: var(--color-surface) !important; }
+.quarto-dark .plotly .modebar-btn path { fill: #b5c4d2; }
+.quarto-dark .plotly .modebar-btn:is(:hover, .active) path { fill: #e6edf3; }
+
+@media print {
+  body.quarto-dark {
+    color-scheme: light;
+    --color-canvas: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-soft: #f4f7f9;
+    --color-surface-muted: #eef3f6;
+    --color-ink: #132532;
+    --color-text: #263746;
+    --color-muted: #5a6976;
+    --color-border: #d8e0e6;
+    --color-border-strong: #b9c6cf;
+    --color-link: #225f8c;
+    --color-link-hover: #12344c;
+    --ratiomera-navy: #183b56;
+    --statistics-blue: #2f6f9f;
+    --statistics-blue-dark: #225778;
+    --mathematics-copper: #b46124;
+    --mathematics-copper-dark: #824314;
+    --status-not-started-bg: #e8edf1;
+    --status-not-started-fg: #435564;
+    --status-planned-bg: #f2edf9;
+    --status-planned-fg: #5e3b7f;
+    --status-draft-bg: #fff4cf;
+    --status-draft-fg: #725400;
+    --status-in-progress-bg: #fcebdc;
+    --status-in-progress-fg: #824314;
+    --status-review-bg: #dff2f5;
+    --status-review-fg: #145a67;
+    --status-published-bg: #e2f1e8;
+    --status-published-fg: #1c623c;
+    --status-updating-bg: #e3edf8;
+    --status-updating-fg: #225778;
+    color: var(--color-text);
+    background: #ffffff;
+  }
+  .quarto-dark #quarto-document-content :is(.dl-btn, .course-start-link) {
+    background: #ffffff !important;
+    color: #225f8c !important;
+    border-color: #225f8c !important;
+  }
+  .quarto-dark pre,
+  .quarto-dark code { background: #f4f7f9; color: #263746; }
+  .ratiomera-theme-toggle { display: none !important; }
+}

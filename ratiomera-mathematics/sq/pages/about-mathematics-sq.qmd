@@ -1,0 +1,14 @@
+---
+title: "Rreth Ratiomera"
+pagetitle: "Rreth Ratiomera | Ratiomera"
+title-prefix: ""
+description: "Planet e ardhshme për matematikën përshkruhen në faqen Rreth Ratiomera."
+lang: sq
+toc: false
+include-in-header:
+  text: |
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url=../../../sq/pages/about-ratiomera-sq.html#mathematics">
+---
+
+Informacioni për matematikën në të ardhmen është pjesë e faqes [Rreth Ratiomera](../../../sq/pages/about-ratiomera-sq.qmd#mathematics).

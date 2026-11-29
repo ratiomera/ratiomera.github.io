@@ -1,0 +1,79 @@
+---
+title: "Downloads"
+pagetitle: "Downloads | Ratiomera Statistics"
+title-prefix: ""
+description: "Download the complete Introduction to Statistics collection, one topic package, or individual PDF and Word materials."
+toc: false
+aliases:
+  - /practice/index.html
+---
+
+::: {.downloads-start}
+Choose the topic you are studying now. Each topic offers a ZIP with its summary, exercise sheet, and complete solutions in PDF and Word. For just one document, open **Choose individual PDF or Word files** within that topic.
+
+::: {.btn-row .hero-actions}
+[Choose a topic](#download-topic-packages-intro-statistics-title){.dl-btn}
+[Complete course package](#download-primary-package-intro-statistics-title){.dl-btn .secondary}
+:::
+:::
+
+```{r}
+#| label: download-library
+#| echo: false
+#| results: asis
+source("../../_shared/render-downloads.R")
+render_downloads(
+  "../../_shared/downloads.yml",
+  "en"
+)
+```
+
+::: {.downloads-lead}
+::: {.downloads-lead-copy}
+<span id=built-around-the-learning-sequence></span>
+
+## What the files contain {#download-file-guide}
+
+Use a PDF for reading or printing and a Word file when you want to edit or annotate the material. A topic ZIP keeps its six documents together. The complete course ZIP contains all eight topics in order. You can also choose smaller collections containing only summaries, exercise sheets, or solutions.
+:::
+
+::: {.downloads-material-key}
+### Included for every topic
+
+**Summary**  
+The central ideas, formulas, and interpretation guides for the topic.
+
+**Exercise Sheet**  
+Theory and conceptual questions followed by calculator practice.
+
+**Complete Solutions**  
+The same task identifiers, with reasoning and calculations explained step by step.
+:::
+
+::: {.downloads-lead-note}
+**Space for your own notes.** Every summary ends with three clearly separated, lined pages for the ideas, questions, and examples you want to keep.
+:::
+:::
+
+## A manageable way to practice {#practice-route}
+
+Begin with **V01, marked First attempt**, in each learning-objective group. The code `T01-A03-V01`, for example, identifies Topic 1, group A03, and its first variant. Each group addresses one objective, so this route gives you 81 first attempts across the eight topics. Choose the objectives that match your current course.
+
+1. **Try first.** Work on V01 before opening its complete solution. Explain your choice of method and what the result means.
+2. **Check your reasoning.** Compare the steps with the solution. If a step is unclear, return to the corresponding explanation on the topic page.
+3. **Choose another variant if useful.** V02–V10 offer optional practice in other constructed settings. Their numbering does not rank difficulty. Select an unused variant when you want to strengthen or transfer the same idea.
+4. **Return later.** After a pause or on another day, attempt an unused variant from memory and then check the solution again.
+
+You can finish a useful session without completing every variant. The summary and its three lined note pages remain available for recording the ideas you want to revisit.
+
+::: {.callout-note title="Available to use while review continues"}
+The documents are publicly accessible and their subject content remains under review. Follow your course's official conventions and assessment instructions. Use the [Statistics contact](../pages/contact-statistics-en.qmd) to report a task ID and the step that needs clarification.
+:::
+
+::: {.downloads-overview-cta}
+## Prefer the guided learning path?
+
+The Introduction overview explains why the eight topics follow this order and how each one prepares the next. Return there when you want the learning context rather than a file list.
+
+[Open the Introduction overview](../intro-stats/overview-intro-stats-en.qmd){.downloads-overview-link}
+:::

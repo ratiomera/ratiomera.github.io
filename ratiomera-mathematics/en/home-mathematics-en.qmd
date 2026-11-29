@@ -1,0 +1,13 @@
+---
+title: "About Ratiomera"
+pagetitle: "About Ratiomera | Ratiomera"
+title-prefix: ""
+description: "Future mathematics plans are described on the project About page."
+toc: false
+include-in-header:
+  text: |
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url=../../en/pages/about-ratiomera-en.html#mathematics">
+---
+
+Future Mathematics plans are described on [About Ratiomera](../../en/pages/about-ratiomera-en.qmd#mathematics).

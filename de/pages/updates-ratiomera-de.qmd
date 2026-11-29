@@ -1,0 +1,12 @@
+---
+title: "Aktuelles"
+pagetitle: "Aktuelles | Ratiomera"
+title-prefix: ""
+description: "Wichtige Änderungen an den Lernmaterialien und der Plattform von Ratiomera."
+lang: de-CH
+toc: false
+---
+
+**29. November 2026.** Die ersten Rückmeldungen und der Austausch mit anderen haben uns gezeigt, wo die Orientierung im Statistikkurs einfacher sein könnte. Du kannst jetzt nach einem Begriff wie «Mittelwert» suchen, direkt zur Erklärung springen und dein Verständnis mit einem kurzen Selbstcheck prüfen. Beim Sprachwechsel bleibst du auf derselben Seite. Den Dunkelmodus kannst du auf der ganzen Website einschalten. Wir haben auch die Zusammenfassungen zum Herunterladen überarbeitet und die Darstellung von Abbildungen, Tabellen und Formeln auf kleinen Bildschirmen verbessert.
+
+**1. September 2026.** Ratiomera ging online und stellte kostenlose Statistik-Lernmaterialien auf Englisch, Deutsch und Albanisch bereit. Zum Start entstand eine unabhängige, durch freiwillige Arbeit getragene Plattform mit Erklärungen, Beispielen, Übungen, Lösungen und herunterladbaren Zusammenfassungen, die ohne Konto, Abonnement oder Bezahlschranke nutzbar sind.

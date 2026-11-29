@@ -1,0 +1,55 @@
+<script>
+/* All lesson plots live in the Simulated Example tab. Keep the Theory tab
+   responsive by initializing Plotly widgets only when their tab is visible.
+   The widget data and its original library stay unchanged. */
+(() => {
+  "use strict";
+  const htmlwidgets = window.HTMLWidgets;
+  const binding = htmlwidgets && Array.isArray(htmlwidgets.widgets)
+    ? htmlwidgets.widgets.find((widget) => widget.name === "plotly") : null;
+  if (!binding || typeof binding.find !== "function") return;
+
+  const inActivePane = (widget) => {
+    for (let ancestor = widget.parentElement; ancestor; ancestor = ancestor.parentElement) {
+      if (ancestor.classList.contains("tab-pane") && !ancestor.classList.contains("active")) {
+        return false;
+      }
+    }
+    return true;
+  };
+  const originalFind = binding.find;
+  binding.find = function (scope) {
+    return Array.from(originalFind.call(this, scope)).filter(inActivePane);
+  };
+
+  document.addEventListener("shown.bs.tab", (event) => {
+    const selector = event.target && event.target.getAttribute("data-bs-target");
+    if (!selector || !selector.startsWith("#")) return;
+    const pane = document.getElementById(selector.slice(1));
+    if (!pane) return;
+    const pending = Array.from(pane.querySelectorAll(".plotly.html-widget:not(.html-widget-static-bound)"))
+      .filter(inActivePane);
+    if (!pending.length) return;
+
+    htmlwidgets.staticRender();
+    const remaining = new Set(pending);
+    let attempts = 0;
+    const notifyWhenReady = () => {
+      let newlyReady = false;
+      for (const plot of remaining) {
+        if (plot._fullLayout && plot.querySelector("svg.main-svg, canvas")) {
+          remaining.delete(plot);
+          newlyReady = true;
+        }
+      }
+      if (newlyReady) {
+        window.dispatchEvent(new CustomEvent("ratiomera:widgets-ready"));
+      }
+      if (remaining.size && attempts++ < 300) {
+        window.setTimeout(notifyWhenReady, 50);
+      }
+    };
+    window.requestAnimationFrame(notifyWhenReady);
+  });
+})();
+</script>

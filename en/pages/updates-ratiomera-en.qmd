@@ -1,0 +1,11 @@
+---
+title: "Updates"
+pagetitle: "Updates | Ratiomera"
+title-prefix: ""
+description: "Major changes to Ratiomera's learning materials and platform."
+toc: false
+---
+
+**November 29, 2026.** Early feedback and conversations with peers helped us rethink how you find your way through a statistics topic. You can now search for a concept such as the mean, jump to its explanation, and try a short self-check. Switching languages keeps you on the same page, and dark mode is available throughout the site. We also revised the downloadable summaries and made figures, tables, and formulas easier to read on smaller screens.
+
+**September 1, 2026.** Ratiomera went online, offering free statistics learning materials in English, German and Albanian. The initial launch established an independent, volunteer-built platform with explanations, examples, exercises, solutions and downloadable summaries, available without an account, subscription or paywall.

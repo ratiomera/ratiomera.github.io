@@ -1,0 +1,55 @@
+---
+pagetitle: "Ratiomera Statistics | Statistikë e nivelit universitar për shkencat humane dhe shoqërore"
+title-prefix: ""
+description: "Statistikë e nivelit universitar për shkencat humane dhe shoqërore, me shpjegime konceptuale, shembuj të zgjidhur, ushtrime dhe zgjidhje të plota."
+lang: sq
+toc: false
+sidebar: statistics-home-sq-sidebar
+breadcrumbs: false
+---
+
+::: {.section-intro .branch-hero .branch-hero-statistics .fade-in}
+# Ratiomera Statistics
+
+Statistikë e nivelit universitar për shkencat humane dhe shoqërore, e shpjeguar nga parimet themelore dhe e lidhur me pyetje realiste kërkimore.
+
+::: {.btn-row .hero-actions}
+[Mëso nga fillimi](intro-stats/t01_descriptive.qmd){.dl-btn}
+[Gjej një temë](intro-stats/overview-intro-stats-sq.qmd#topic-finder){.dl-btn .secondary}
+:::
+:::
+
+::: {.landing-prose}
+## Përmbledhje {#overview}
+
+Ratiomera Statistics ofron arsimim statistikor në nivel universitar për shkencat humane dhe shoqërore. Përmbajtja është hartuar për studentë dhe profesionistë në fusha si psikologjia, arsimi, sociologjia, shkencat politike, shëndeti publik dhe disiplina të ngjashme.
+
+Kurrikula mbështetet në përvojën akademike, kërkimore, mësimore dhe profesionale të anëtarëve tanë, në shkëmbime të gjera me studentë të shkencave humane dhe shoqërore në universitete dhe universitete të shkencave të aplikuara në mbarë Zvicrën, si dhe në biseda me ligjërues, profesorë, hulumtues dhe profesionistë.
+
+Ratiomera Statistics zhvillon emëruesin e përbashkët që kemi hasur në këto mjedise të ndryshme mësimore: idetë kryesore që përsëriten dhe që duhet t'i kuptosh, pyetjet që vazhdimisht shkaktojnë vështirësi, si dhe shpjegimet e zbatimet që ndihmojnë në lidhjen e këtyre ideve. Kjo bazë e përbashkët bëhet një renditje koherente mësimore. Kurrikula zyrtare dhe udhëzimet e vlerësimit të çdo institucioni mbeten plotësisht përcaktuese.
+
+Për çdo temë të trajtuar, Ratiomera Statistics synon të ofrojë teori konceptuale, shpjegime intuitive, përmbledhje të shkurtra, shembuj të zgjidhur, ushtrime dhe zgjidhje të plota që shpjegojnë arsyetimin.
+:::
+
+---
+
+::: {.landing-prose}
+## Ku të fillosh {#where-to-begin}
+
+Hyrje në Statistikë është pika fillestare e kurrikulës aktuale të Ratiomera Statistics. Ajo mbulon renditjen kryesore të ideve statistikore që përdoren zakonisht në hulumtimin e shkencave shoqërore, duke filluar me statistikën përshkruese dhe duke vazhduar me probabilitetin, inferencën statistikore, korrelacionin, regresionin dhe analizën e variancës.
+
+Temat janë hartuar për t'u ndjekur me radhë, sepse materiali i mëvonshëm mbështetet në konceptet e paraqitura më herët.
+:::
+
+::: {.btn-row}
+[Hap Hyrje në Statistikë](intro-stats/overview-intro-stats-sq.qmd){.dl-btn}
+[Shfleto shkarkimet](downloads/overview-downloads-sq.qmd){.dl-btn .secondary}
+:::
+
+---
+
+## Materialet mësimore {#platform-status}
+
+Të tetë temat dhe shkarkimet e tyre janë të disponueshme për të mësuar krahas kursit tënd. Kontrollet e përmbajtjes dhe të gjuhës vazhdojnë, dhe sugjerimet për korrigjime janë të mirëpritura. Materialet zyrtare të kursit dhe udhëzimet e vlerësimit mbeten referenca kryesore.
+
+Te [burimet dhe korrigjimet](intro-stats/overview-intro-stats-sq.qmd#material-status) mund të lexosh për bazën e materialeve dhe mënyrën si të raportosh një gabim ose një hap të paqartë.

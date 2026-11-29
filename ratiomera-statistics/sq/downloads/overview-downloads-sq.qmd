@@ -1,0 +1,78 @@
+---
+title: "Shkarkimet"
+pagetitle: "Shkarkimet | Ratiomera Statistics"
+title-prefix: ""
+description: "Shkarko paketën e plotë, një paketë teme ose skedarë të veçantë PDF dhe Word për Hyrjen në Statistikë."
+lang: sq
+toc: false
+---
+
+::: {.downloads-start}
+Zgjidh temën që po mëson tani. Çdo temë ka një paketë ZIP me përmbledhjen, fletën e ushtrimeve dhe zgjidhjet e plota në PDF dhe Word. Për vetëm një dokument, përdor zgjedhjen **Zgjidh skedarë të veçantë PDF ose Word** brenda asaj teme.
+
+::: {.btn-row .hero-actions}
+[Zgjidh një temë](#download-topic-packages-intro-statistics-title){.dl-btn}
+[Paketa e plotë e kursit](#download-primary-package-intro-statistics-title){.dl-btn .secondary}
+:::
+:::
+
+```{r}
+#| label: download-library
+#| echo: false
+#| results: asis
+source("../../_shared/render-downloads.R")
+render_downloads(
+  "../../_shared/downloads.yml",
+  "sq"
+)
+```
+
+::: {.downloads-lead}
+::: {.downloads-lead-copy}
+<span id=e-ndërtuar-sipas-renditjes-mësimore></span>
+
+## Çfarë përmbajnë skedarët {#download-file-guide}
+
+Përdor një PDF për lexim ose shtypje dhe një skedar Word kur dëshiron ta redaktosh materialin ose të shtosh shënime. Paketa ZIP e një teme i mban së bashku gjashtë dokumentet e saj. Paketa e plotë ZIP e kursit përmban të tetë temat me radhë. Mund të zgjedhësh edhe koleksione më të vogla vetëm me përmbledhje, fletë ushtrimesh ose zgjidhje.
+:::
+
+::: {.downloads-material-key}
+### Çfarë përfshin çdo temë
+
+**Përmbledhja**  
+Idetë qendrore, formulat dhe udhëzimet për interpretimin e temës.
+
+**Fleta e ushtrimeve**  
+Pyetje teorike dhe konceptuale, të ndjekura nga ushtrime me makinë llogaritëse.
+
+**Zgjidhjet e plota**  
+Të njëjtat kode të detyrave, me arsyetimin dhe llogaritjet e shpjeguara hap pas hapi.
+:::
+
+::: {.downloads-lead-note}
+**Hapësirë për shënimet e tua.** Çdo përmbledhje mbaron me tri faqe të vijëzuara, të ndara qartë, për idetë, pyetjet dhe shembujt që dëshiron t'i ruash.
+:::
+:::
+
+## Një rrugë e përballueshme për ushtrim {#practice-route}
+
+Fillo në secilin grup objektivash mësimorë me **V01, të shënuar si Përpjekja e parë**. Kodi `T01-A03-V01`, për shembull, tregon Temën 1, grupin A03 dhe variantin e tij të parë. Secili grup trajton një objektiv, prandaj kjo rrugë jep 81 përpjekje të para në tetë temat. Zgjidh objektivat që përputhen me kursin tënd të tanishëm.
+
+1. **Provo vetë fillimisht.** Puno me V01 para se ta hapësh zgjidhjen e plotë. Shpjego zgjedhjen e metodës dhe kuptimin e rezultatit.
+2. **Kontrollo arsyetimin.** Krahasoji hapat me zgjidhjen. Nëse një hap mbetet i paqartë, kthehu te shpjegimi përkatës në faqen e temës.
+3. **Zgjidh një variant tjetër kur të ndihmon.** V02–V10 ofrojnë ushtrime shtesë në situata të tjera të krijuara për mësim. Numërimi i tyre nuk përcakton vështirësinë. Zgjidh një variant të papërdorur për ta përforcuar të njëjtën ide ose për ta zbatuar në një kontekst tjetër.
+4. **Kthehu më vonë.** Pas një pushimi ose një ditë tjetër, provo një variant të papërdorur nga kujtesa dhe pastaj kontrolloje sërish zgjidhjen.
+
+Mund ta përfundosh një seancë të dobishme pa i zgjidhur të gjitha variantet. Përmbledhja me tri faqet e saj të vijëzuara të ndihmon t'i shënosh idetë që dëshiron t'i përsërisësh.
+
+::: {.callout-note title="Të përdorshme gjatë rishikimit"}
+Dokumentet janë të qasshme publikisht dhe përmbajtja e tyre vazhdon të rishikohet. Ndiqi konventat dhe udhëzimet zyrtare të vlerësimit të kursit tënd. Përmes [kontaktit të Statistikës](../pages/contact-statistics-sq.qmd), mund të tregosh kodin e detyrës dhe hapin që kërkon sqarim.
+:::
+
+::: {.downloads-overview-cta}
+## Dëshiron ta ndjekësh rrugën e udhëhequr mësimore?
+
+Pasqyra e hyrjes shpjegon pse tetë temat ndjekin këtë rend dhe si secila e përgatit tjetrën. Kthehu atje kur të duhet lidhja mësimore dhe jo vetëm lista e skedarëve.
+
+[Hap pasqyrën e hyrjes](../intro-stats/overview-intro-stats-sq.qmd){.downloads-overview-link}
+:::

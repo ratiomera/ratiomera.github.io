@@ -1,0 +1,64 @@
+---
+pagetitle: "Ratiomera Statistics | University-Level Statistics for the Humanities and Social Sciences"
+title-prefix: ""
+description: "University-level statistics for the humanities and social sciences, with conceptual explanations, worked examples, exercises, and complete solutions."
+toc: false
+sidebar: statistics-home-sidebar
+breadcrumbs: false
+aliases:
+  - /advanced-stats/index.html
+  - /advanced-stats/t01_isl.html
+  - /advanced-stats/t02_recursive-partitioning.html
+  - /advanced-stats/t03_prediction-rule-ensembles.html
+  - /advanced-stats/t04_time-series.html
+  - /advanced-stats/t05_rasch.html
+  - /data-analysis/index.html
+  - /stat2/index.html
+  - /stat3/index.html
+---
+
+::: {.section-intro .branch-hero .branch-hero-statistics .fade-in}
+# Ratiomera Statistics
+
+University-level statistics for the humanities and social sciences, explained from first principles and connected to realistic research questions.
+
+::: {.btn-row .hero-actions}
+[Learn from the beginning](intro-stats/t01_descriptive.qmd){.dl-btn}
+[Find a topic](intro-stats/overview-intro-stats-en.qmd#topic-finder){.dl-btn .secondary}
+:::
+:::
+
+::: {.landing-prose}
+## Overview {#overview}
+
+Ratiomera Statistics provides university-level statistics education for the humanities and social sciences. It is designed for students and professionals in fields such as psychology, education, sociology, political science, public health, and related disciplines.
+
+The curriculum is informed by our members' academic, research, teaching, tutoring, and professional experience. It also draws on extensive exchanges with humanities and social-science students at universities and universities of applied sciences across Switzerland, as well as conversations with lecturers, professors, researchers, and practitioners.
+
+Ratiomera Statistics develops the common denominator we have encountered across these different learning settings: the recurring core ideas students are expected to understand, the questions that repeatedly cause difficulty, and the explanations and applications that help those ideas connect. It brings that shared foundation into one coherent educational sequence. Each institution's official curriculum and assessment guidance remains fully in place.
+
+For every topic covered, Ratiomera Statistics should aim to provide conceptual theory, intuitive explanations, concise summaries, worked examples, exercises, and complete solutions that explain the reasoning.
+:::
+
+---
+
+::: {.landing-prose}
+## Where to Begin {#where-to-begin}
+
+Introduction to Statistics is the starting point for the current Ratiomera Statistics curriculum. It covers the core sequence of statistical ideas commonly used in social-science research, beginning with descriptive statistics and progressing through probability, statistical inference, correlation, regression, and analysis of variance.
+
+The topics are designed to be followed in order because later material builds on concepts introduced earlier.
+:::
+
+::: {.btn-row}
+[Open Introduction to Statistics](intro-stats/overview-intro-stats-en.qmd){.dl-btn}
+[Browse Downloads](downloads/overview-downloads-en.qmd){.dl-btn .secondary}
+:::
+
+---
+
+## Learning Materials {#platform-status}
+
+All eight topics and their downloads are available for learning alongside your course. Subject and language checks continue, and corrections are welcome. Your official course and assessment guidance remains the primary reference.
+
+See [sources and corrections](intro-stats/overview-intro-stats-en.qmd#material-status) for background on the material and how to report an error or an unclear step.

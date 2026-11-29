@@ -1,0 +1,413 @@
+<script>
+/* Adapt only Plotly presentation colors to Quarto's theme. The source data,
+   ranges, geometry, captions and trace identities stay unchanged. */
+(function () {
+  'use strict';
+
+  var palette = {
+    surface: '#172432',
+    text: '#e6edf3',
+    muted: '#b5c4d2',
+    grid: '#3b5064',
+    ink: '#101923',
+    border: '#82c9ff'
+  };
+  var states = new WeakMap();
+  var printing = false;
+  var scheduled = false;
+  var colorKeys = new Set([
+    'color', 'fillcolor', 'bgcolor', 'bordercolor', 'paper_bgcolor',
+    'plot_bgcolor', 'gridcolor', 'zerolinecolor', 'linecolor', 'tickcolor',
+    'arrowcolor', 'outlinecolor'
+  ]);
+  var traceColorPaths = [
+    'marker.color', 'marker.line.color', 'line.color', 'fillcolor',
+    'textfont.color', 'insidetextfont.color', 'outsidetextfont.color',
+    'error_x.color', 'error_y.color', 'hoverlabel.bgcolor',
+    'hoverlabel.bordercolor', 'hoverlabel.font.color'
+  ];
+
+  function clone(value) {
+    if (Array.isArray(value)) return value.map(clone);
+    if (value && typeof value === 'object') {
+      var result = {};
+      Object.keys(value).forEach(function (key) { result[key] = clone(value[key]); });
+      return result;
+    }
+    return value;
+  }
+
+  function tokens(path) {
+    return path.replace(/\[(\d+)\]/g, '.$1').split('.');
+  }
+
+  function readPath(object, path) {
+    var parts = tokens(path);
+    var current = object;
+    for (var i = 0; i < parts.length; i += 1) {
+      if (!current || !Object.prototype.hasOwnProperty.call(current, parts[i])) {
+        return { present: false, value: undefined };
+      }
+      current = current[parts[i]];
+    }
+    return { present: true, value: clone(current) };
+  }
+
+  function setPath(object, path, value) {
+    var parts = tokens(path);
+    var current = object;
+    for (var i = 0; i < parts.length - 1; i += 1) {
+      if (!current[parts[i]] || typeof current[parts[i]] !== 'object') {
+        current[parts[i]] = /^\d+$/.test(parts[i + 1]) ? [] : {};
+      }
+      current = current[parts[i]];
+    }
+    current[parts[parts.length - 1]] = clone(value);
+  }
+
+  function deletePath(object, path) {
+    var parts = tokens(path);
+    var current = object;
+    for (var i = 0; i < parts.length - 1; i += 1) {
+      if (!current || typeof current[parts[i]] !== 'object') return;
+      current = current[parts[i]];
+    }
+    if (current) delete current[parts[parts.length - 1]];
+  }
+
+  function parseColor(value) {
+    if (typeof value !== 'string') return null;
+    var color = value.trim().toLowerCase();
+    var named = {
+      white: '#ffffff', black: '#000000', gray: '#808080', grey: '#808080',
+      red: '#ff0000', blue: '#0000ff', green: '#008000', orange: '#ffa500',
+      purple: '#800080', brown: '#a52a2a'
+    };
+    if (color === 'transparent') return [0, 0, 0, 0];
+    if (named[color]) color = named[color];
+    var match = color.match(/^#([0-9a-f]{3}|[0-9a-f]{6}|[0-9a-f]{8})$/);
+    if (match) {
+      var hex = match[1];
+      if (hex.length === 3) hex = hex.split('').map(function (x) { return x + x; }).join('');
+      return [
+        parseInt(hex.slice(0, 2), 16), parseInt(hex.slice(2, 4), 16),
+        parseInt(hex.slice(4, 6), 16), hex.length === 8 ? parseInt(hex.slice(6, 8), 16) / 255 : 1
+      ];
+    }
+    match = color.match(/^rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)(?:\s*,\s*([\d.]+))?\s*\)$/);
+    if (!match) return null;
+    return [Number(match[1]), Number(match[2]), Number(match[3]), match[4] === undefined ? 1 : Number(match[4])];
+  }
+
+  function rgba(rgb, alpha) {
+    return 'rgba(' + rgb.map(function (v) { return Math.round(Math.max(0, Math.min(255, v))); }).join(',') + ',' + alpha + ')';
+  }
+
+  function withAlpha(color, alpha) {
+    return rgba(parseColor(color).slice(0, 3), alpha);
+  }
+
+  function rgbToHsl(rgb) {
+    var r = rgb[0] / 255, g = rgb[1] / 255, b = rgb[2] / 255;
+    var high = Math.max(r, g, b), low = Math.min(r, g, b);
+    var lightness = (high + low) / 2, difference = high - low;
+    if (!difference) return [0, 0, lightness];
+    var saturation = lightness > 0.5 ? difference / (2 - high - low) : difference / (high + low);
+    var hue = high === r ? (g - b) / difference + (g < b ? 6 : 0)
+      : high === g ? (b - r) / difference + 2 : (r - g) / difference + 4;
+    return [hue / 6, saturation, lightness];
+  }
+
+  function hslToRgb(hsl) {
+    var hue = hsl[0], saturation = hsl[1], lightness = hsl[2];
+    if (!saturation) return [lightness * 255, lightness * 255, lightness * 255];
+    var q = lightness < 0.5 ? lightness * (1 + saturation) : lightness + saturation - lightness * saturation;
+    var p = 2 * lightness - q;
+    function channel(t) {
+      if (t < 0) t += 1;
+      if (t > 1) t -= 1;
+      if (t < 1 / 6) return p + (q - p) * 6 * t;
+      if (t < 1 / 2) return q;
+      if (t < 2 / 3) return p + (q - p) * (2 / 3 - t) * 6;
+      return p;
+    }
+    return [channel(hue + 1 / 3) * 255, channel(hue) * 255, channel(hue - 1 / 3) * 255];
+  }
+
+  function adaptColor(value, role) {
+    if (Array.isArray(value)) {
+      // Numeric marker colors are measurements, not presentation labels.
+      if (!value.every(function (item) { return typeof item === 'string' && parseColor(item); })) return null;
+      return value.map(function (item) { return adaptColor(item, role); });
+    }
+    var color = parseColor(value);
+    if (!color) return null;
+    if (color[3] <= 0.05) return value; // Preserve invisible hover hit targets.
+    if (role === 'surface') return withAlpha(palette.surface, color[3]);
+    if (role === 'grid') return withAlpha(palette.grid, color[3]);
+    var hsl = rgbToHsl(color);
+    var neutral = Math.max.apply(null, color.slice(0, 3)) - Math.min.apply(null, color.slice(0, 3)) < 24;
+    if (role === 'fill' && hsl[2] > 0.82) {
+      if (neutral) return withAlpha(palette.surface, color[3]);
+      return rgba(hslToRgb([hsl[0], Math.max(0.25, hsl[1]), 0.20]), color[3]);
+    }
+    // Explicit white text in the sums-of-squares tile belongs on its now
+    // lighter colored fill; other text remains light on the dark canvas.
+    if (role === 'trace-infill' && Math.min.apply(null, color.slice(0, 3)) > 242) {
+      return withAlpha(palette.ink, color[3]);
+    }
+    if (neutral) return withAlpha(role === 'muted' ? palette.muted : palette.text, color[3]);
+    var desiredLightness = role === 'text' || role === 'trace-text' || role === 'trace-infill' ? 0.79 : 0.73;
+    // Retain hue and some original lightness variation, preserving category
+    // relationships rather than assigning every blue trace one new color.
+    var lifted = Math.max(hsl[2], Math.min(0.86, desiredLightness + (hsl[2] - 0.45) * 0.16));
+    return rgba(hslToRgb([hsl[0], hsl[1], lifted]), color[3]);
+  }
+
+  function roleFor(path) {
+    if (/(?:paper_bgcolor|plot_bgcolor|\.bgcolor)$/.test(path)) return 'surface';
+    if (/(?:gridcolor|zerolinecolor|tickcolor|linecolor|bordercolor)$/.test(path)) return 'grid';
+    if (/fillcolor$/.test(path)) return 'fill';
+    if (/tickfont[.]color$/.test(path)) return 'muted';
+    return 'text';
+  }
+
+  function collectLayoutColors(value, prefix, output) {
+    if (!value || typeof value !== 'object') return;
+    Object.keys(value).forEach(function (key) {
+      var child = value[key];
+      var path = prefix ? prefix + (Array.isArray(value) ? '[' + key + ']' : '.' + key) : key;
+      if (key === 'coloraxis' || /^coloraxis\d+$/.test(key) || key === 'colorscale') return;
+      if (colorKeys.has(key)) {
+        var mapped = adaptColor(child, roleFor(path));
+        if (mapped !== null) output[path] = mapped;
+      } else if (key === 'colorway') {
+        var colors = adaptColor(child, 'trace');
+        if (colors !== null) output[path] = colors;
+      } else {
+        collectLayoutColors(child, path, output);
+      }
+    });
+  }
+
+  function textInsideLightFill(trace, index, data) {
+    if (!Array.isArray(trace.x) || !Array.isArray(trace.y) || !trace.x.length ||
+        trace.x.length !== trace.y.length) return false;
+    function contains(polygon, x, y) {
+      if (!Array.isArray(polygon.x) || !Array.isArray(polygon.y) ||
+          polygon.x.length !== polygon.y.length || polygon.x.length < 3) return false;
+      var inside = false;
+      for (var i = 0, j = polygon.x.length - 1; i < polygon.x.length; j = i, i += 1) {
+        var xi = polygon.x[i], yi = polygon.y[i], xj = polygon.x[j], yj = polygon.y[j];
+        if (![xi, yi, xj, yj].every(Number.isFinite)) return false;
+        if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+      }
+      return inside;
+    }
+    return trace.x.every(function (x, point) {
+      var y = trace.y[point];
+      if (!Number.isFinite(x) || !Number.isFinite(y)) return false;
+      for (var candidate = index - 1; candidate >= 0; candidate -= 1) {
+        var polygon = data[candidate];
+        if (polygon.fill !== 'toself' || !contains(polygon, x, y)) continue;
+        var color = parseColor(adaptColor(polygon.fillcolor, 'fill'));
+        if (!color || color[3] < 0.8) return false;
+        return rgbToHsl(color)[2] >= 0.62;
+      }
+      return false;
+    });
+  }
+
+  function remember(object, update) {
+    var records = {};
+    var missingParents = new Set();
+    Object.keys(update).forEach(function (path) {
+      records[path] = readPath(object, path);
+      var parts = tokens(path);
+      for (var i = 1; i < parts.length; i += 1) {
+        var parentPath = parts.slice(0, i).join('.');
+        if (!readPath(object, parentPath).present) missingParents.add(parentPath);
+      }
+    });
+    return { records: records, missingParents: Array.from(missingParents).sort(function (a, b) { return tokens(b).length - tokens(a).length; }) };
+  }
+
+  function preservePrimitiveParents(object, update) {
+    // Plotly accepts legacy title strings as well as title objects. A color
+    // leaf must never replace an existing string/null parent and lose text.
+    Object.keys(update).forEach(function (path) {
+      var parts = tokens(path);
+      for (var i = 1; i < parts.length; i += 1) {
+        var parent = readPath(object, parts.slice(0, i).join('.'));
+        if (parent.present && (!parent.value || typeof parent.value !== 'object')) {
+          delete update[path];
+          break;
+        }
+      }
+    });
+  }
+
+  function originalUpdate(snapshot) {
+    var update = {};
+    Object.keys(snapshot.records).forEach(function (path) {
+      var record = snapshot.records[path];
+      update[path] = record.present ? clone(record.value) : null;
+    });
+    return update;
+  }
+
+  function restoreRawColors(object, snapshot) {
+    // Plotly accepts null to reset a missing property. Remove only our added
+    // presentation leaves/empty style containers after redraw so light-mode
+    // source presentation is restored exactly, including absent properties.
+    Object.keys(snapshot.records).forEach(function (path) {
+      var record = snapshot.records[path];
+      if (record.present) setPath(object, path, record.value);
+      else deletePath(object, path);
+    });
+    snapshot.missingParents.forEach(function (path) {
+      var current = readPath(object, path);
+      if (current.present && current.value && typeof current.value === 'object' &&
+          !Object.keys(current.value).length) deletePath(object, path);
+    });
+  }
+
+  function snapshotPlot(plot) {
+    var layout = {};
+    collectLayoutColors(plot.layout, '', layout);
+    layout.paper_bgcolor = palette.surface;
+    layout.plot_bgcolor = palette.surface;
+    layout['font.color'] = palette.text;
+    layout['title.font.color'] = palette.text;
+    layout['legend.font.color'] = palette.text;
+    layout['legend.bgcolor'] = 'rgba(23,36,50,0)';
+    layout['hoverlabel.bgcolor'] = palette.surface;
+    layout['hoverlabel.bordercolor'] = palette.border;
+    layout['hoverlabel.font.color'] = palette.text;
+    Object.keys(plot.layout).filter(function (key) { return /^[xyz]axis\d*$/.test(key); }).forEach(function (key) {
+      layout[key + '.tickfont.color'] = palette.muted;
+      layout[key + '.title.font.color'] = palette.text;
+      layout[key + '.gridcolor'] = palette.grid;
+      layout[key + '.zerolinecolor'] = palette.grid;
+      layout[key + '.linecolor'] = palette.grid;
+      layout[key + '.tickcolor'] = palette.grid;
+    });
+    if (!layout.colorway && plot._fullLayout && plot._fullLayout.colorway) {
+      layout.colorway = adaptColor(plot._fullLayout.colorway, 'trace');
+    }
+    var traces = plot.data.map(function (trace, index) {
+      var update = {};
+      var textRole = textInsideLightFill(trace, index, plot.data) ? 'trace-infill' : 'trace-text';
+      traceColorPaths.forEach(function (path) {
+        var original = readPath(trace, path);
+        var role = /textfont[.]color$/.test(path) ? textRole
+          : /(?:fillcolor|marker[.]color)$/.test(path) ? 'fill'
+            : path.indexOf('hoverlabel.') === 0 ? roleFor(path) : 'trace';
+        var mapped = original.present ? adaptColor(original.value, role) : null;
+        if (mapped !== null) update[path] = mapped;
+      });
+      update['hoverlabel.bgcolor'] = palette.surface;
+      update['hoverlabel.bordercolor'] = palette.border;
+      update['hoverlabel.font.color'] = palette.text;
+      preservePrimitiveParents(trace, update);
+      return { dark: update, original: remember(trace, update) };
+    });
+    preservePrimitiveParents(plot.layout, layout);
+    return {
+      dark: layout, original: remember(plot.layout, layout), traces: traces,
+      applied: false, desired: false, running: false, generation: 0
+    };
+  }
+
+  function desiredTheme() {
+    return !printing && document.body.classList.contains('quarto-dark');
+  }
+
+  function perform(plot, state, dark, force) {
+    state.desired = dark;
+    if ((!force && state.running) || (!force && state.applied === dark)) return;
+    state.running = true;
+    state.generation += 1;
+    var generation = state.generation;
+    var tasks = [];
+    try {
+      tasks.push(window.Plotly.relayout(plot, dark ? clone(state.dark) : originalUpdate(state.original)));
+      state.traces.forEach(function (trace, index) {
+        var presentation = dark ? clone(trace.dark) : originalUpdate(trace.original);
+        var update = {};
+        Object.keys(presentation).forEach(function (path) { update[path] = [presentation[path]]; });
+        tasks.push(window.Plotly.restyle(plot, update, [index]));
+      });
+    } catch (_) {
+      state.running = false;
+      return;
+    }
+    Promise.all(tasks).then(function () {
+      if (generation !== state.generation) return;
+      if (!dark) {
+        restoreRawColors(plot.layout, state.original);
+        state.traces.forEach(function (trace, index) {
+          if (plot.data[index]) restoreRawColors(plot.data[index], trace.original);
+        });
+      }
+      state.applied = dark;
+      state.running = false;
+      plot.dataset.ratiomeraFigureTheme = dark ? 'dark' : 'light';
+      if (state.desired !== state.applied) perform(plot, state, state.desired, false);
+    }).catch(function () {
+      if (generation === state.generation) state.running = false;
+      // A failed chart restyle must never interrupt the surrounding lesson.
+    });
+  }
+
+  function refresh(force) {
+    if (!window.Plotly || typeof window.Plotly.relayout !== 'function' ||
+        typeof window.Plotly.restyle !== 'function') return;
+    document.querySelectorAll('.plotly.html-widget').forEach(function (plot) {
+      if (!plot.layout || !Array.isArray(plot.data) || !plot._fullLayout) return;
+      var state = states.get(plot);
+      if (!state) {
+        state = snapshotPlot(plot);
+        states.set(plot, state);
+      }
+      perform(plot, state, desiredTheme(), !!force);
+    });
+  }
+
+  function schedule() {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(function () {
+      scheduled = false;
+      refresh(false);
+    });
+  }
+
+  function initialize() {
+    var observer = new MutationObserver(schedule);
+    observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    document.addEventListener('ratiomera:themechange', schedule);
+    window.addEventListener('ratiomera:themechange', schedule);
+    window.addEventListener('ratiomera:widgets-ready', schedule);
+    document.addEventListener('shown.bs.tab', function () {
+      schedule();
+      window.setTimeout(schedule, 120);
+    });
+    window.addEventListener('load', schedule, { once: true });
+    window.addEventListener('beforeprint', function () {
+      printing = true;
+      refresh(true);
+    });
+    window.addEventListener('afterprint', function () {
+      printing = false;
+      schedule();
+    });
+    [0, 120, 500, 1500, 3500, 6000].forEach(function (delay) {
+      window.setTimeout(schedule, delay);
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initialize, { once: true });
+  else initialize();
+}());
+</script>

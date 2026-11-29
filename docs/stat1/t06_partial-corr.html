@@ -1,0 +1,21 @@
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en">
+<head>
+  <title>Redirect</title>
+  <script type="text/javascript">
+    var redirects = {"":"../ratiomera-statistics/en/intro-stats/t06_partial-corr.html"};
+    var hash = window.location.hash.startsWith('#') ? window.location.hash.slice(1) : window.location.hash;
+    var mappedHash = Object.prototype.hasOwnProperty.call(redirects, hash) && typeof redirects[hash] === 'string' && redirects[hash].length > 0;
+    var redirect = mappedHash ? redirects[hash] : (redirects[""] || "/");
+    window.document.title = 'Redirect to  ' +  redirect;
+    // Preserve query parameters before the fragment, including mapped destinations.
+    var destination = new URL(redirect, window.location.href);
+    if (window.location.search) {
+      destination.search = destination.search ? destination.search + '&' + window.location.search.slice(1) : window.location.search;
+    }
+    if (!mappedHash) destination.hash = window.location.hash;
+    window.location.replace(destination.href);
+  </script>
+</head>
+<body>
+</body>
+</html>

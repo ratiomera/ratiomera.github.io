@@ -1,0 +1,62 @@
+<script>
+(() => {
+  "use strict";
+  const initialize = () => {
+    // Topic-wide review information now lives once in the course overview.
+    // Retain old lesson bookmarks without repeating the block in every lesson.
+    const oldStatus = window.location.pathname.match(/\/ratiomera-statistics\/(en|de|sq)\/intro-stats\/(?:t01_descriptive|t02_probability|t03_hypothesis-testing|t04_cov-corr|t05_simple-regression|t06_partial-corr|t07_multiple-regression|t08_anova)\.html$/);
+    if (oldStatus && window.location.hash === "#material-status") {
+      const destination = new URL(`overview-intro-stats-${oldStatus[1]}.html`, window.location.href);
+      destination.search = window.location.search;
+      destination.hash = "material-status";
+      window.location.replace(destination.href);
+      return;
+    }
+    // Preserve known bookmarks to project background now hosted on About.
+    const home = window.location.pathname.match(/\/(en|de|sq)\/home-ratiomera-\1\.html$/);
+    if (home && window.location.hash) {
+      const oldSections = {
+        en: ["about", "why-ratiomera-exists", "how-the-material-is-developed", "how-the-platform-was-developed", "open-access-without-hidden-tiers", "one-platform-two-branches", "the-two-branches", "built-in-switzerland-written-for-wider-access", "acknowledgements"],
+        de: ["about", "warum-es-ratiomera-gibt", "wie-die-materialien-entwickelt-werden", "wie-die-plattform-entwickelt-wurde", "offener-zugang-ohne-versteckte-stufen", "eine-plattform-zwei-fachbereiche", "die-zwei-fachbereiche", "in-der-schweiz-entwickelt-für-breiteren-zugang-geschrieben", "danksagung"],
+        sq: ["about", "pse-ekziston-ratiomera", "si-zhvillohen-materialet", "si-u-zhvillua-platforma", "qasje-e-hapur-pa-nivele-të-fshehura", "një-platformë-dy-degë", "dy-degët", "e-zhvilluar-në-zvicër-për-qasje-më-të-gjerë", "mirënjohje"]
+      };
+      const oldCommunity = {
+        en: "help-ratiomera-keep-learning-from-its-community",
+        de: "hilf-ratiomera-weiterhin-von-seiner-gemeinschaft-zu-lernen",
+        sq: "ndihmoje-ratiomera-të-vazhdojë-të-mësojë-nga-komuniteti-i-vet"
+      };
+      let fragment;
+      try { fragment = decodeURIComponent(window.location.hash.slice(1)); }
+      catch (_) { fragment = ""; }
+      const locale = home[1];
+      if (oldSections[locale].includes(fragment) || fragment === oldCommunity[locale]) {
+        const destination = new URL(`pages/about-ratiomera-${locale}.html`, window.location.href);
+        destination.search = window.location.search;
+        destination.hash = fragment === oldCommunity[locale] ? "help-shape-the-next-improvement" : fragment;
+        window.location.replace(destination.href);
+        return;
+      }
+    }
+    const header = document.getElementById("quarto-header");
+    const tabs = document.querySelector(".panel-tabset > .nav-tabs");
+    if (!header) return;
+    const measure = () => {
+      const headerHeight = Math.ceil(header.getBoundingClientRect().height);
+      const tabHeight = tabs && window.getComputedStyle(tabs).position === "sticky"
+        ? Math.ceil(tabs.getBoundingClientRect().height) : 0;
+      document.documentElement.style.setProperty("--site-header-height", `${headerHeight}px`);
+      document.documentElement.style.setProperty("--header-offset", `${headerHeight + tabHeight + 16}px`);
+    };
+    measure();
+    if (typeof ResizeObserver === "function") {
+      const observer = new ResizeObserver(measure);
+      observer.observe(header);
+      if (tabs) observer.observe(tabs);
+    }
+    window.addEventListener("resize", measure, { passive: true });
+    window.addEventListener("load", measure, { once: true });
+  };
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize, { once: true });
+  else initialize();
+})();
+</script>

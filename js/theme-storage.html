@@ -1,0 +1,26 @@
+<script id="ratiomera-theme-storage">
+// Only the appearance preference is stored. No identifiers, requests or counts.
+// The post-render guard routes Quarto's theme-only storage calls through here;
+// browser Storage itself is not replaced or patched.
+(() => {
+  "use strict";
+  let remembered = null;
+  const key = "quarto-color-scheme";
+  window.ratiomeraThemeStorage = Object.freeze({
+    getItem(name) {
+      if (name !== key) return null;
+      if (remembered !== null) return remembered;
+      try {
+        const value = window.localStorage.getItem(key);
+        return value === "default" || value === "alternate" ? value : remembered;
+      } catch (_) { return remembered; }
+    },
+    setItem(name, value) {
+      if (name !== key || (value !== "default" && value !== "alternate")) return;
+      remembered = value;
+      try { window.localStorage.setItem(key, value); } catch (_) { /* Page-local choice still works. */ }
+    }
+  });
+})();
+</script>
+<noscript><style>.ratiomera-theme-toggle { display: none !important; }</style></noscript>
